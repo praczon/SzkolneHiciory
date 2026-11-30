@@ -1,0 +1,4 @@
+Nunito variable (normal, weights 200–1000)
+Source: https://github.com/google/fonts/tree/main/ofl/nunito
+Downloaded from raw.githubusercontent.com/google/fonts/main/ofl/nunito/Nunito%5Bwght%5D.ttf
+License: SIL Open Font License 1.1, see OFL.txt

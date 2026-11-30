@@ -1,0 +1,195 @@
+{
+  "png_files": {
+    "plansza.png": {
+      "size": [
+        1440,
+        1480
+      ],
+      "bytes": 185296
+    },
+    "favicon/favicon-16.png": {
+      "size": [
+        16,
+        16
+      ],
+      "bytes": 822
+    },
+    "favicon/favicon-32.png": {
+      "size": [
+        32,
+        32
+      ],
+      "bytes": 2020
+    },
+    "favicon/favicon-48.png": {
+      "size": [
+        48,
+        48
+      ],
+      "bytes": 3270
+    },
+    "icons/kalendarz.png": {
+      "size": [
+        64,
+        64
+      ],
+      "bytes": 2248
+    },
+    "icons/karaoke.png": {
+      "size": [
+        64,
+        64
+      ],
+      "bytes": 2833
+    },
+    "icons/piosenki.png": {
+      "size": [
+        64,
+        64
+      ],
+      "bytes": 2427
+    },
+    "icons/pobieranie.png": {
+      "size": [
+        64,
+        64
+      ],
+      "bytes": 1957
+    },
+    "icons/teksty.png": {
+      "size": [
+        64,
+        64
+      ],
+      "bytes": 2102
+    },
+    "icons/wideo.png": {
+      "size": [
+        64,
+        64
+      ],
+      "bytes": 2333
+    },
+    "logo/logo-jasne.png": {
+      "size": [
+        420,
+        150
+      ],
+      "bytes": 15757
+    },
+    "logo/logo-pionowe.png": {
+      "size": [
+        400,
+        410
+      ],
+      "bytes": 27943
+    },
+    "logo/logo-poziome.png": {
+      "size": [
+        420,
+        150
+      ],
+      "bytes": 19538
+    },
+    "logo/znak-jasny.png": {
+      "size": [
+        160,
+        160
+      ],
+      "bytes": 5868
+    },
+    "logo/znak-jednokolorowy.png": {
+      "size": [
+        160,
+        160
+      ],
+      "bytes": 6541
+    },
+    "logo/znak.png": {
+      "size": [
+        160,
+        160
+      ],
+      "bytes": 6278
+    },
+    "social/avatar.png": {
+      "size": [
+        800,
+        800
+      ],
+      "bytes": 21770
+    },
+    "social/miniatura-1280x720.png": {
+      "size": [
+        1280,
+        720
+      ],
+      "bytes": 62824
+    },
+    "social/og-1200x630.png": {
+      "size": [
+        1200,
+        630
+      ],
+      "bytes": 65807
+    },
+    "social/post-1080.png": {
+      "size": [
+        1080,
+        1080
+      ],
+      "bytes": 75771
+    },
+    "youtube/baner-2560x1440.png": {
+      "size": [
+        2560,
+        1440
+      ],
+      "bytes": 76817
+    },
+    "youtube/profilowe-1024.png": {
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 29554
+    },
+    "youtube/profilowe-800.png": {
+      "size": [
+        800,
+        800
+      ],
+      "bytes": 21770
+    },
+    "youtube/podglad-telefon.png": {
+      "size": [
+        1544,
+        422
+      ],
+      "bytes": 49155
+    },
+    "youtube/podglad-komputer.png": {
+      "size": [
+        2560,
+        422
+      ],
+      "bytes": 62294
+    }
+  },
+  "svg_parsed": true,
+  "brand_lettering": "outlined paths",
+  "banner_essential_bounds": [
+    851,
+    550,
+    1730,
+    890
+  ],
+  "banner_safe_area": [
+    508,
+    509,
+    2052,
+    931
+  ],
+  "banner_revision": "Centered lockup and decoration inside the horizontal display band; mobile and desktop vector-crop previews supplied.",
+  "banner_caption": false
+}

@@ -1,0 +1,15 @@
+{
+  "colors": {
+    "plum": "#533A71",
+    "peach": "#FFB38A",
+    "sage": "#A8C6B0",
+    "cream": "#FFF7E8",
+    "ink": "#30243D"
+  },
+  "font": "Lato, Trebuchet MS, Arial, sans-serif",
+  "radii": {
+    "card": "20px",
+    "button": "12px"
+  },
+  "direction": "Muzyczna iskra"
+}

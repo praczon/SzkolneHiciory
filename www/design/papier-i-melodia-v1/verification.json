@@ -1,0 +1,88 @@
+{
+  "svg_parsed": 24,
+  "png_dimensions": {
+    "plansza.png": [
+      1440,
+      1480
+    ],
+    "favicon\\favicon-16.png": [
+      16,
+      16
+    ],
+    "favicon\\favicon-32.png": [
+      32,
+      32
+    ],
+    "favicon\\favicon-48.png": [
+      48,
+      48
+    ],
+    "icons\\kalendarz.png": [
+      64,
+      64
+    ],
+    "icons\\karaoke.png": [
+      64,
+      64
+    ],
+    "icons\\piosenki.png": [
+      64,
+      64
+    ],
+    "icons\\pobieranie.png": [
+      64,
+      64
+    ],
+    "icons\\teksty.png": [
+      64,
+      64
+    ],
+    "icons\\wideo.png": [
+      64,
+      64
+    ],
+    "logo\\logo-pionowe.png": [
+      400,
+      410
+    ],
+    "logo\\logo-poziome.png": [
+      420,
+      150
+    ],
+    "logo\\znak-jednokolorowy.png": [
+      160,
+      160
+    ],
+    "logo\\znak.png": [
+      160,
+      160
+    ],
+    "social\\avatar.png": [
+      512,
+      512
+    ],
+    "social\\miniatura-1280x720.png": [
+      1280,
+      720
+    ],
+    "social\\og-1200x630.png": [
+      1200,
+      630
+    ],
+    "social\\post-1080.png": [
+      1080,
+      1080
+    ]
+  },
+  "contrast": {
+    "plum_on_cream": 8.92,
+    "ink_on_cream": 13.64,
+    "plum_on_peach": 5.46,
+    "plum_on_sage": 5.14
+  },
+  "notes": [
+    "SVG wordmarks contain editable text; Lato required for identical appearance.",
+    "PNG exports generated from the same SVG assets.",
+    "Artwork and copy awaiting detailed user approval."
+  ]
+}

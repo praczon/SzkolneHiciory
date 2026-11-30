@@ -1,0 +1,18 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# Generated caches and runtime state
+__pycache__/
+*.py[cod]
+_chrome-profile/
+.wrangler/
+node_modules/
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
