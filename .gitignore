@@ -16,3 +16,8 @@ node_modules/
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Website build and Cloudflare local secrets
+/www/dist/
+.dev.vars
+.dev.vars.*

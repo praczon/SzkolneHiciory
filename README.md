@@ -17,14 +17,16 @@ Kanał YouTube: https://www.youtube.com/@szkolnehiciory
 
 ## Podgląd lokalny
 
-W katalogu głównym repozytorium:
+W katalogu www:
 
 ```sh
-python -m http.server 8765 --bind 127.0.0.1 --directory www
+npm test
+npm run build
+npm run preview
 ```
 
-Otwórz http://127.0.0.1:8765. Strona nie wymaga instalacji zależności ani budowania.
+Otwórz http://127.0.0.1:8765. Node.js 22+, bez instalowania zależności. Podgląd nie wysyła maili.
 
-## Stan
+## Publikacja i stan
 
-Prosta strona z promocją kanału, dwoma opublikowanymi utworami, opisem projektu i kontaktem. Publikacja strony oraz formularz kontaktowy z obsługą serwerową pozostają do przygotowania. Indeksowanie jest zablokowane do czasu wdrożenia pod docelową domeną.
+Domena: https://szkolnehiciory.pl. `npm run build:production` przygotowuje publiczne pliki w www/dist z właściwymi metadanymi SEO. Build nie kopiuje dokumentacji i archiwów. Nie zmieniono DNS ani hostingu. Formularz ma przygotowany backend i zabezpieczenia, ale wymaga konta usługi wysyłkowej oraz konfiguracji. Szczegóły: www/DEPLOYMENT.md; przegląd strony: www/SEO_REVIEW.md.

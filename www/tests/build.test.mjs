@@ -1,0 +1,54 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtemp, cp, readFile, readdir, writeFile, rm } from 'node:fs/promises';
+import path from 'node:path';
+import os from 'node:os';
+import { buildSite, projectRoot } from '../tools/build-site.mjs';
+
+async function fixture() {
+  const root = await mkdtemp(path.join(os.tmpdir(), 'szkolne-seo-test-'));
+  for (const name of ['index.html', 'styles.css', 'app.js', 'contact.js', '_headers', 'assets']) {
+    await cp(path.join(projectRoot, name), path.join(root, name), { recursive: true });
+  }
+  await writeFile(path.join(root, '.env'), 'PRIVATE_KEY=not-for-deployment');
+  await writeFile(path.join(root, 'README.md'), 'Private project documentation');
+  return root;
+}
+
+test('preview build stays noindex, has static songs, and excludes source/secrets', async () => {
+  const root = await fixture();
+  try {
+    await buildSite({ root, siteUrl: '' });
+    const output = path.join(root, 'dist');
+    const html = await readFile(path.join(output, 'index.html'), 'utf8');
+    assert(html.includes('noindex, follow'));
+    assert(!html.includes('rel="canonical"'));
+    assert(html.includes('href="https://www.youtube.com/watch?v=qEiEVDyPcsI"'));
+    assert(html.includes('href="https://www.youtube.com/watch?v=ySdRRowFhBw"'));
+    assert(!html.includes('mailto:')); assert(!html.includes('szkolnehiciory@gmail.com'));
+    const names = await readdir(output);
+    for (const privateName of ['.env', 'README.md', 'design', 'tests', 'functions', 'tools']) assert(!names.includes(privateName));
+    assert(!names.includes('sitemap.xml'));
+  } finally { assert(path.basename(root).startsWith('szkolne-seo-test-')); await rm(root, { recursive: true, force: true }); }
+});
+
+test('real HTTPS origin produces coherent canonical, OG, schema and sitemap; preview cleans them', async () => {
+  const root = await fixture();
+  try {
+    await buildSite({ root, siteUrl: 'https://school.test' });
+    const output = path.join(root, 'dist');
+    let html = await readFile(path.join(output, 'index.html'), 'utf8');
+    assert(html.includes('content="index, follow"'));
+    assert(html.includes('rel="canonical" href="https://school.test/"'));
+    assert(html.includes('content="https://school.test/assets/social-preview.png"'));
+    assert(html.includes('"logo":"https://school.test/assets/logo.svg"'));
+    assert((await readFile(path.join(output, 'sitemap.xml'), 'utf8')).includes('<loc>https://school.test/</loc>'));
+    await writeFile(path.join(output, 'accidental-secret.txt'), 'must be removed by clean build');
+    await buildSite({ root, siteUrl: '' });
+    html = await readFile(path.join(output, 'index.html'), 'utf8');
+    assert(!html.includes('https://school.test/'));
+    const names = await readdir(output);
+    assert(!names.includes('sitemap.xml')); assert(!names.includes('accidental-secret.txt'));
+    await assert.rejects(() => buildSite({ root, siteUrl: 'http://school.test' }));
+  } finally { assert(path.basename(root).startsWith('szkolne-seo-test-')); await rm(root, { recursive: true, force: true }); }
+});

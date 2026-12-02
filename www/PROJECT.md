@@ -1,17 +1,21 @@
 # Szkolne Hiciory — WWW
 
-Źródła: F:/CODEX/REPOS/SzkolneHiciory/www.
+Repo: https://github.com/praczon/SzkolneHiciory.git. Katalog Git F:/CODEX/REPOS/SzkolneHiciory, strona w www/. Domena potwierdzona 2 grudnia 2026: https://szkolnehiciory.pl. Nie potwierdzono publikacji ani nie zmieniono DNS.
 
-Prywatny Splot: sekcja Szkolne Hiciory, projekt „2. Strona WWW”, ID c660dff9-5479-4759-9961-8629928eb933, przestrzeń private_8192b027-0da3-4f4d-b4c5-c0b8a1ee872c. Statusów Splota nie zmieniono automatycznie.
+Splot prywatny: projekt „2. Strona WWW”, ID c660dff9-5479-4759-9961-8629928eb933, workspace private_8192b027-0da3-4f4d-b4c5-c0b8a1ee872c. Statusów nie aktualizowano automatycznie.
 
-Aktualny znak: Muzyczna iskra (brzoskwiniowy rozbłysk, śliwkowa nuta, szałwiowy akcent), pakiet design/muzyczna-iskra-v1. Poprzedni znak kartki jest archiwalny. Baner YouTube zawiera wyłącznie znak i nazwę, bez małego podpisu. Główne tło strony białe, nagłówek przypięty na desktopie i telefonie.
+## Zatwierdzony wygląd
 
-Stan z 30 listopada 2026: homepage z dwoma prawdziwymi filmami, wyszukiwaniem, filtrem okazji, dialogiem odtwarzania, sekcją kanału, kalendarzem, sekcją nauczycielską i kontaktem. Repertuar w app.js; brak automatycznej synchronizacji. Kanał https://www.youtube.com/@szkolnehiciory; kontakt szkolnehiciory@gmail.com. Zweryfikowane filmy qEiEVDyPcsI i ySdRRowFhBw, oba z napisami karaoke. Bez niepotwierdzonych grup wieku i plików do pobrania. Demonstracyjne utwory przeniesiono do design/archive.
+Muzyczna iskra: śliwka #533A71, brzoskwinia #FFB38A, szałwia #A8C6B0, białe tło. Nunito lokalnie. Cztery sekcje — powitanie promujące YouTube, dwie piosenki, O nas, Kontakt. Krótkie menu i stale widoczny YouTube. Mały motyw iskry zamiast zeszytu; na telefonie dekoracja ukryta. Bez wyszukiwarki, filtrów i kalendarza. Baner kanału: sam znak i nazwa, bez małego podpisu. Pakiet design/muzyczna-iskra-v1; poprzednie warianty archiwalne.
 
-Uruchomienie i ograniczenia: README.md. Walidacja: verification.md. Repozytorium Git obejmuje cały katalog nadrzędny SzkolneHiciory; strona pozostaje niewdrożona. Hosting planowany: GitHub + Cloudflare Pages. Noindex pozostaje do przygotowania publikacji. Kolejny krok: ustalić domenę i wdrożenie, potem rozszerzać prawdziwy repertuar i widok utworu.
+## Stan 2 grudnia 2026
 
-Uproszczenie po akceptacji: cztery sekcje — powitanie promujące kanał, dwie piosenki, O nas, Kontakt. Nawigacja Piosenki / O nas / Kontakt plus osobny YouTube stale widoczny także na telefonie. Usunięto wyszukiwarkę, filtry, kalendarz, osobną sekcję nauczycielską i rozbudowaną sekcję kanału. Zachowano odtwarzanie filmów. Formularz kontaktowy z backendem pozostaje osobnym, jeszcze niewdrożonym krokiem. Poprzedni układ: design/archive/homepage-expanded.
+Dwa prawdziwe utwory qEiEVDyPcsI i ySdRRowFhBw, z napisami karaoke. Karty są statyczne w HTML z rzeczywistymi href; app.js jedynie dodaje natychmiastowe odtwarzanie po kliknięciu, Escape, zatrzymywanie i powrót fokusu. Repertuar aktualizowany ręcznie. Bez niepotwierdzonych uploadDate, statystyk i VideoObject.
 
-Aktualny styl po akceptacji: Nunito dostarczany lokalnie (assets/fonts + OFL), mniejsze dwuwierszowe hasło, krótszy opis, mała ilustracja iskry/nut zamiast zeszytu. Ilustracja ukryta na telefonie, aby piosenki były wcześniej. Karty filmów bez ramek i powtarzanych oznaczeń. Nadal cztery sekcje, białe tło i przycisk YouTube.
+Kontakt: formularz zastępuje publiczny adres; backend Cloudflare Pages Functions + Resend, Turnstile i limiter D1. Nie ma jeszcze konta/usługi wysyłkowej ani sekretów/bindingów. Nie wykonano prawdziwego testu dostarczenia, a formularz bez konfiguracji pozostaje nieaktywny. Nie kopiować sekretów do klienta ani Git. Przygotować rzeczywistą informację o przetwarzaniu danych operatora przed aktywacją.
 
-Repozytorium: https://github.com/praczon/SzkolneHiciory.git. Katalog Git: F:/CODEX/REPOS/SzkolneHiciory, źródła WWW w www/. Domyślna gałąź main. Pierwszy import obejmuje kod strony, grafiki, pakiety identyfikacji i dokumentację; cache oraz sekrety wyłączone przez .gitignore.
+Build: npm run build — noindex preview; npm run build:production — adresy SEO i sitemap.xml dla szkolnehiciory.pl, pliki w dist. Publiczny build nie zawiera design, dokumentacji, sekretów i źródeł funkcji. Hosting planowany: Cloudflare Pages, root www, output dist. Nie wdrażano ani nie włączano indeksowania publicznej strony.
+
+## Punkty wejścia
+
+README.md — uruchomienie i funkcje; SEO_REVIEW.md — przegląd; DEPLOYMENT.md — niezbędna konfiguracja; verification.md — dowody testów. tests/ — 13 testów, realne SQLite i atrapy dostawców, bez prawdziwych maili. Kolejny krok: hosting i usługa wysyłkowa, konfiguracja domeny, test produkcyjny formularza i Search Console.

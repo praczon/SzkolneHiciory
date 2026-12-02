@@ -1,40 +1,49 @@
-# Szkolne Hiciory — strona WWW
+# Szkolne Hiciory — WWW
 
-Lokalna strona w HTML, CSS i JavaScript. Aktualna marka: Muzyczna iskra; białe tło, śliwkowe nagłówki, brzoskwiniowe i szałwiowe akcenty, przypięty nagłówek.
+Prosta strona z czterema sekcjami: promocja kanału, dwie piosenki, O nas i Kontakt. Białe tło, lokalny Nunito i identyfikacja Muzyczna iskra. Domena potwierdzona przez użytkownika: https://szkolnehiciory.pl.
 
-## Uruchomienie
+## Uruchomienie lokalne
 
-W katalogu www:
+W katalogu www, Node.js 22+:
 
-    python -m http.server 8765 --bind 127.0.0.1
+```sh
+npm test
+npm run build
+npm run preview
+```
 
-Otwórz http://127.0.0.1:8765. index.html można też otworzyć bezpośrednio: wtedy piosenki odtwarzają się przez odnośnik do YouTube. Odtwarzanie osadzone wymaga podglądu HTTP/HTTPS i dostępu do YouTube. Strona nie wymaga instalacji zależności ani budowania.
+Podgląd: http://127.0.0.1:8765. Bez instalacji zależności. Podgląd nie wysyła maili i nie odczytuje sekretów. Plik index.html można otworzyć bezpośrednio, ale wtedy filmy otwierają się na YouTube, a formularz pozostaje nieaktywny.
 
-## Aktualne dane
+## Produkcja
 
-- Kanał: https://www.youtube.com/@szkolnehiciory
-- Kontakt: szkolnehiciory@gmail.com
-- „Zostaw nam po prostu czas”: https://www.youtube.com/watch?v=qEiEVDyPcsI
-- „Mikołaju, wskakuj w sanie!”: https://www.youtube.com/watch?v=ySdRRowFhBw
+```sh
+npm run build:production
+```
 
-Oba filmy i informacja o napisach karaoke potwierdzone na kanale 30 listopada 2026. Nie przypisujemy niepotwierdzonego wieku odbiorców, osobnych podkładów ani plików z tekstem.
+Pliki do publikacji powstają w dist. Build wykorzystuje domenę z site.config.json (lub jawne SITE_URL), dodaje canonical, absolutny og:image, dane Organization, sitemapę i index/follow. Zwykły build pozostaje noindex. Przygotowanie plików nie zmienia DNS i nie publikuje strony. Szczegóły: DEPLOYMENT.md.
 
-## Funkcje
+## Piosenki i odtwarzanie
 
-Cztery sekcje: powitanie z głównym przyciskiem promującym kanał YouTube, dwie opublikowane piosenki, O nas i Kontakt. Krótkie menu: Piosenki / O nas / Kontakt. YouTube pozostaje dostępny w nagłówku również na telefonie. Bez wyszukiwarki, filtrów, kalendarza i dodatkowych sekcji. Poprzednia wersja zachowana w design/archive/homepage-expanded.
+Źródłem katalogu są statyczne artykuły w index.html. Każda karta ma prawdziwy href do YouTube i metadane data-song/data-video/data-label. app.js odczytuje je z HTML. Miniatura, tytuł i podpis tworzą jeden link — klik lub Enter od razu uruchamia film w oknie. Zamknięcie zatrzymuje odtwarzanie i przywraca fokus. Bez JS i w file:// pozostaje odnośnik YouTube. Brak automatycznej synchronizacji repertuaru.
 
-Miniatury filmów pochodzą z YouTube. Każda karta ma jeden przycisk otwierający odtwarzanie. Osadzony odtwarzacz ładuje się po kliknięciu i jest usuwany po zamknięciu dialogu. W file:// używany jest odnośnik do filmu na YouTube. Repertuar aktualizowany ręcznie w tablicy songs w app.js. Bez JavaScript są dostępne bezpośrednie odnośniki do obu filmów.
+- https://www.youtube.com/watch?v=qEiEVDyPcsI — Zostaw nam po prostu czas.
+- https://www.youtube.com/watch?v=ySdRRowFhBw — Mikołaju, wskakuj w sanie!
 
-Kontakt nadal działa przez mailto. Docelowy formularz z serwerową obsługą wysyłki i ochroną przed spamem nie jest jeszcze wdrożony; ta zmiana upraszcza układ strony. Nie dodano pozornego formularza.
+Miniatury są pobierane z YouTube. Odtwarzacz youtube-nocookie pojawia się dopiero po kliknięciu. Napisy karaoke są dostępne w obu filmach. Nie dodano niepotwierdzonych grup wieku, plików tekstowych i osobnych podkładów.
 
-## Metadane i wdrożenie
+## Formularz
 
-Tytuł, meta description, podstawowe Open Graph i dane Organization z sameAs kanału oraz e-mailem. Noindex/nofollow pozostaje w lokalnej wersji do wdrożenia pod docelową domeną. Nie ustawiono fikcyjnego canonical ani publicznego adresu grafiki OG. Przed publikacją uzupełnij te adresy i sitemapę oraz usuń blokadę indeksowania po kontroli.
+Kontakt zastąpiony formularzem. Adres odbiorcy nie jest w bieżącym HTML, JSON-LD ani JS. Obsługa Cloudflare Pages Functions i Resend: functions/api/contact.js. Walidacja, honeypot, kontrola origin, serwerowy Turnstile (hostname/action) i atomiczny limiter w D1. Bez konfiguracji formularz pokazuje niedostępność, a API odmawia wysyłki. Użytkownik nie ma jeszcze usługi wysyłkowej — nie wykonano prawdziwego testu dostarczenia. Zmienne i kroki opisano w DEPLOYMENT.md i .env.example. Nie zapisuj sekretów w Git ani w czacie.
 
-Hosting planowany: GitHub i Cloudflare Pages. Strona nie jest opublikowana. Nie dodano analityki, backendu, CMS ani kont. Nunito jest dołączony lokalnie w assets/fonts wraz z licencją OFL; rezerwowo Trebuchet MS/Arial. Napisy logo w SVG są na krzywych.
+## Zasoby i dokumentacja
 
-## Zasoby
+- assets/ — publiczne zasoby strony, lokalny Nunito i licencja OFL.
+- design/muzyczna-iskra-v1/ — pakiet marki; design/archive/ — poprzednie wersje.
+- tools/prepare_assets.py — odtworzenie zasobów marki.
+- tools/build-site.mjs — czysty publiczny build bez dokumentacji, archiwów i sekretów.
+- tests/ — testy backendu formularza i builda, bez wysyłania prawdziwych wiadomości.
+- SEO_REVIEW.md — aktualny przegląd i granice weryfikacji.
+- DEPLOYMENT.md — uruchomienie hostingu i formularza.
+- verification.md — wykonane sprawdzenia; PROJECT.md — kontekst projektu.
 
-Aktualny pakiet: design/muzyczna-iskra-v1. tools/prepare_assets.py kopiuje bieżące zasoby marki, avatara i baner; zachowuje ilustrację hero. Testy i ograniczenia: verification.md. Kontekst projektu: PROJECT.md.
-
-Aktualizacja wizualna: lokalny Nunito (zmienne grubości), krótsze powitanie, mała kompozycja iskry i nut na desktopie, bez dekoracyjnej ilustracji na telefonie. Miniatury piosenek są głównymi grafikami. Karty bez dodatkowej ramki i powtarzanych etykiet karaoke. Poprzedni wygląd w design/archive/before-visual-refresh.
+Nie dodano analityki, CMS ani kont. Nie sprawdzono produkcyjnego DNS/HTTPS, nagłówków, Search Console, Safari i fizycznego telefonu. Szczegóły ograniczeń w raporcie SEO.
