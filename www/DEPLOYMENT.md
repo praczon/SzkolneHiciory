@@ -1,6 +1,6 @@
 # Uruchomienie strony i formularza
 
-Docelowy adres potwierdzony przez użytkownika: https://szkolnehiciory.pl. Nie zmieniono DNS ani hostingu. Użytkownik nie ma jeszcze usługi wysyłkowej. Kod jest przygotowany pod Resend.
+Docelowy adres potwierdzony przez użytkownika: https://szkolnehiciory.pl. Wdrożono na istniejący hosting Cloudflare Pages; DNS nie zmieniano. Użytkownik nie ma jeszcze usługi wysyłkowej. Kod jest przygotowany pod Resend.
 
 ## Cloudflare Pages
 
@@ -56,3 +56,9 @@ npm run preview
 Podgląd pod http://127.0.0.1:8765 świadomie nie odczytuje sekretów i nie wysyła wiadomości. Testy API korzystają z SQLite w pamięci i atrap Cloudflare/Resend. Nie zastępują próby dostarczenia maila i Turnstile na produkcji.
 
 Źródła: [Pages bindings](https://developers.cloudflare.com/pages/functions/bindings/), [walidacja Turnstile](https://developers.cloudflare.com/turnstile/get-started/server-side-validation/), [Resend Send Email](https://resend.com/docs/api-reference/emails/send-email).
+
+## Wdrożenie 2 grudnia 2026
+
+Scalono do main i opublikowano commit 67f8c9fffbe9d2f3a0bbd63bc34e8bc6a3b51884 przez Wrangler (ręczne wdrożenie, bez automatycznego połączenia Git). Projekt: szkolne-hiciory. Adres: https://szkolne-hiciory.pages.dev/. Wersja: https://7bec1172.szkolne-hiciory.pages.dev/. Wysłano dist oraz skompilowane Pages Functions.
+
+Potwierdzono HTTP 200, canonical i sitemap dla szkolnehiciory.pl, nagłówek CSP oraz API kontaktu available=false. W przeglądarce potwierdzono odtwarzanie jednym kliknięciem, usunięcie iframe po zamknięciu, menu mobilne i brak poziomego przewijania przy 390 px. Formularz pozostaje nieaktywny do konfiguracji usług. Domena własna i dostarczenie poczty nie zostały potwierdzone.
