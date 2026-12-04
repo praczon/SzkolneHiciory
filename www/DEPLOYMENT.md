@@ -23,9 +23,10 @@ Architektura: Pages `functions/api/contact.js` przekazuje oryginalny request prz
 - Skrzynka odbiorcza konta marki: Verified. Wysyłka tylko do zweryfikowanych adresów, plan Free.
 - Turnstile: utworzony widget „Szkolne Hiciory — kontakt”, Managed, hostname szkolnehiciory.pl; bez pre-clearance. Klucza sekretnego nie zapisano w repozytorium.
 - D1: szkolne-hiciory-contact, 24fcfa08-2070-4641-8d75-f87f1fb70109, jurysdykcja eu. Tabela i indeks z migrations/0001_contact_rate_limits.sql utworzone przez konsolę.
-- Nowy backend: 20 testów całego projektu i kompilacja Wrangler dry-run poprawne.
-- Backend wdrożono po zatwierdzeniu rozszerzonej autoryzacji Wrangler. Worker bez publicznych routes i workers.dev. Pages production ma binding CONTACT_SERVICE do szkolne-hiciory-contact. Zapisano serwerowo klucze Turnstile, CONTACT_FROM i CONTACT_TO. CONTACT_PRIVACY_URL pozostaje nieustawiony: formularz celowo wyłączony do przygotowania informacji o danych.
-- Brakuje danych administratora do rzeczywistej informacji o prywatności. Nie publikować fikcyjnych danych ani nie włączać formularza z nieistniejącym dokumentem.
+- Backend: 21 testów całego projektu i kompilacja Wrangler dry-run poprawne.
+- Backend wdrożono po zatwierdzeniu rozszerzonej autoryzacji Wrangler. Worker bez publicznych routes i workers.dev. Pages production ma binding CONTACT_SERVICE do szkolne-hiciory-contact. Zapisano serwerowo klucze Turnstile, CONTACT_FROM i CONTACT_TO. keep_vars=true zachowuje te ustawienia przy deployu.
+- Opublikowano informację prywatności pod https://szkolnehiciory.pl/prywatnosc, z obojgiem administratorów i kontaktem marki. CONTACT_PRIVACY_URL zapisany w konfiguracji Workera wskazuje ten dokument. API zwraca available=true; w przeglądarce Turnstile uzyskał gotowość i przycisk wysyłki został odblokowany. Nie wysłano jeszcze rzeczywistego maila testowego.
+- Usunięto imię z HTML, payloadu JS, walidacji i treści e-maila. Stare/nieznane dodatkowe pola są ignorowane przez backend. Pod formularzem i w stopce stały link do prywatności, również bez JS.
 
 ### Pozostała konfiguracja
 
@@ -42,7 +43,7 @@ Architektura: Pages `functions/api/contact.js` przekazuje oryginalny request prz
 | CONTACT_PRIVACY_URL | istniejąca informacja o danych na tej samej domenie |
 
 3. Worker: binding EMAIL typu send_email oraz CONTACT_DB wskazujący powyższy D1 (są w konfiguracji). Pages: service binding CONTACT_SERVICE do szkolne-hiciory-contact, środowisko production. Pages nie obsługuje natywnego send_email, dlatego potrzebuje osobnego Workera.
-4. Opublikować rzeczywiste prywatnosc.html, następnie zbudować i wdrożyć Pages ponownie z www/. Build kopiuje dokument, jeśli istnieje.
+4. Dokument źródłowy prywatnosc.html jest obowiązkową częścią buildu. Cloudflare serwuje go jako /prywatnosc (przekierowuje wariant .html). Build ustawia canonical i indeksowanie zgodnie z trybem oraz dodaje adres do sitemapy.
 5. Zweryfikować działanie na domenie własnej. pages.dev pozostanie z formularzem niedostępnym, ponieważ backend wymaga dokładnego SITE_URL. Nie rozszerzać originów dla wygody testów.
 
 Limit: trzy próby w stałym oknie 10 minut. D1 przechowuje tylko tymczasowy HMAC i licznik, bez surowego IP i treści. Stare wpisy są usuwane przy zgłoszeniach; bez ruchu pozostają do kolejnej próby lub czyszczenia operatora. Timeout wysyłki nie anuluje operacji po stronie bindingu, więc wynik jest niepewny: backend zwraca błąd i nie ponawia automatycznie.
@@ -76,3 +77,16 @@ Podgląd pod http://127.0.0.1:8765 świadomie nie odczytuje sekretów i nie wysy
 Scalono do main i opublikowano commit 67f8c9fffbe9d2f3a0bbd63bc34e8bc6a3b51884 przez Wrangler (ręczne wdrożenie, bez automatycznego połączenia Git). Projekt: szkolne-hiciory. Adres: https://szkolne-hiciory.pages.dev/. Wersja: https://7bec1172.szkolne-hiciory.pages.dev/. Wysłano dist oraz skompilowane Pages Functions.
 
 Potwierdzono HTTP 200, canonical i sitemap dla szkolnehiciory.pl, nagłówek CSP oraz API kontaktu available=false. W przeglądarce potwierdzono odtwarzanie jednym kliknięciem, usunięcie iframe po zamknięciu, menu mobilne i brak poziomego przewijania przy 390 px. Formularz pozostaje nieaktywny do konfiguracji usług. Domena własna i dostarczenie poczty nie zostały potwierdzone.
+
+## Wdrożenie prywatności i formularza — 4 grudnia 2026
+
+Scalono do main kod 6e10a30 i opublikowano Pages https://76ba9c65.szkolne-hiciory.pages.dev/ na istniejącej domenie. Worker szkolne-hiciory-contact ma wersję 8068b065-75e6-406a-a6b0-1901022a55cf. Wdrożenie strony i sprawdzenie dokumentu nastąpiły przed aktywacją Workera przez CONTACT_PRIVACY_URL.
+
+Potwierdzono HTTP 200 na domenie, właściwy canonical /prywatnosc, CSP, dwa linki prywatności na stronie głównej, brak pola imienia, wpis w sitemapie, API available=true na domenie i false na pages.dev. Sprawdzono stronę prywatności przy szerokości 390 px i desktop, bez poziomego przewijania. Produkcyjny widget Turnstile zakończył weryfikację automatycznie; formularz uzyskał gotowość bez rozwiązywania CAPTCHA. Rzeczywista dostawa maila i Odpowiedz pozostają do sprawdzenia własną wiadomością testową.
+
+### Obowiązki przy utrzymaniu informacji prywatności
+
+- Piotr Raczoń i Anna Jurkiewicz-Raczoń są wskazani jako współadministratorzy ze wspólnym kontaktem szkolnehiciory@gmail.com; zapewnić wspólną obsługę praw i zabezpieczenie dostępu do skrzynki.
+- Korespondencja wyłącznie do obsługi kontaktu, bez newslettera i marketingu. Usuwać ręcznie najpóźniej 12 miesięcy po zamknięciu sprawy; obejmuje to archiwum i kopie pozostające w skrzynce. Nie dodano automatycznego mechanizmu usuwania Gmail.
+- Buy Me a Coffee opisano warunkowo jako planowaną zewnętrzną usługę (Publisherr Inc, płatności Stripe). Przed uruchomieniem profilu uaktualnić ten fragment i faktyczny link; nie dodano widżetu ani formularza płatności. Okresy przechowywania dokumentów wsparcia zależą od powstałych obowiązków prawnych.
+- Przy zmianie usług, analityki, cookies, zasad kontaktu lub administratorów zaktualizować dokument i datę. Nie deklarować braku przekazywania danych do Google: miniatury są zewnętrzne, odtwarzacz youtube-nocookie włącza się po kliknięciu.
