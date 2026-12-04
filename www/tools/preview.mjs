@@ -8,7 +8,7 @@ const root = fileURLToPath(new URL('../dist/', import.meta.url));
 const port = Number(process.argv[2] || 8765);
 if (!Number.isInteger(port) || port < 1024 || port > 65535) throw new Error('Invalid local preview port');
 const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
-  '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.ttf': 'font/ttf', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml' };
+  '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.ico': 'image/x-icon', '.ttf': 'font/ttf', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml' };
 
 createServer(async (req, res) => {
   try {
@@ -20,10 +20,11 @@ createServer(async (req, res) => {
       const response = await (req.method === 'POST' ? onRequestPost : onRequestGet)({ request, env: {} });
       res.writeHead(response.status, Object.fromEntries(response.headers)); res.end(await response.text()); return;
     }
-    const name = decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname === '/prywatnosc' ? '/prywatnosc.html' : url.pathname);
+    const route = decodeURIComponent(url.pathname);
+    const name = route === '/' ? '/index.html' : !path.extname(route) ? route + '.html' : route;
     const target = path.resolve(root, '.' + name);
     if (!target.startsWith(path.resolve(root) + path.sep)) { res.writeHead(403); res.end(); return; }
     const data = await readFile(target);
     res.writeHead(200, { 'Content-Type': types[path.extname(target)] || 'application/octet-stream', 'Cache-Control': 'no-store' }); res.end(data);
-  } catch { res.writeHead(404, { 'Content-Type': 'text/plain' }); res.end('Not found'); }
+  } catch { res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' }); res.end(await readFile(path.join(root, '404.html'))); }
 }).listen(port, '127.0.0.1', () => console.log(`Preview: http://127.0.0.1:${port} (contact sending disabled)`));

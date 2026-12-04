@@ -7,7 +7,7 @@ import { buildSite, projectRoot } from '../tools/build-site.mjs';
 
 async function fixture() {
   const root = await mkdtemp(path.join(os.tmpdir(), 'szkolne-seo-test-'));
-  for (const name of ['index.html', 'prywatnosc.html', 'styles.css', 'app.js', 'contact.js', '_headers', 'assets']) {
+  for (const name of ['index.html', 'prywatnosc.html', 'piosenki', '404.html', 'styles.css', 'app.js', 'contact.js', '_headers', 'assets']) {
     await cp(path.join(projectRoot, name), path.join(root, name), { recursive: true });
   }
   await writeFile(path.join(root, '.env'), 'PRIVATE_KEY=not-for-deployment');
@@ -26,6 +26,10 @@ test('preview build stays noindex, has static songs, and excludes source/secrets
     const privacy = await readFile(path.join(output, 'prywatnosc.html'), 'utf8');
     assert(privacy.includes('noindex, follow'));
     assert(!privacy.includes('rel="canonical"'));
+    const song = await readFile(path.join(output, 'piosenki/zostaw-nam-po-prostu-czas.html'), 'utf8');
+    assert(song.includes('noindex, follow'));
+    assert(!song.includes('rel="canonical"'));
+    assert(song.includes('<iframe'));
     assert(html.includes('href="https://www.youtube.com/watch?v=qEiEVDyPcsI"'));
     assert(html.includes('href="https://www.youtube.com/watch?v=ySdRRowFhBw"'));
     assert(!html.includes('mailto:')); assert(!html.includes('szkolnehiciory@gmail.com'));
@@ -50,6 +54,14 @@ test('real HTTPS origin produces coherent canonical, OG, schema and sitemap; pre
     assert(privacy.includes('content="index, follow"'));
     assert(privacy.includes('rel="canonical" href="https://school.test/prywatnosc"'));
     assert((await readFile(path.join(output, 'sitemap.xml'), 'utf8')).includes('<loc>https://school.test/prywatnosc</loc>'));
+    for (const slug of ['zostaw-nam-po-prostu-czas', 'mikolaju-wskakuj-w-sanie']) {
+      const song = await readFile(path.join(output, `piosenki/${slug}.html`), 'utf8');
+      assert(song.includes(`rel="canonical" href="https://school.test/piosenki/${slug}"`));
+      assert(song.includes('content="index, follow"'));
+      assert((await readFile(path.join(output, 'sitemap.xml'), 'utf8')).includes(`<loc>https://school.test/piosenki/${slug}</loc>`));
+    }
+    assert((await readFile(path.join(output, '404.html'), 'utf8')).includes('noindex, follow'));
+    assert(!(await readFile(path.join(output, 'sitemap.xml'), 'utf8')).includes('404'));
     await writeFile(path.join(output, 'accidental-secret.txt'), 'must be removed by clean build');
     await buildSite({ root, siteUrl: '' });
     html = await readFile(path.join(output, 'index.html'), 'utf8');
