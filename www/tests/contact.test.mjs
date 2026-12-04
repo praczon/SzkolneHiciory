@@ -18,7 +18,7 @@ function fixture() {
     TURNSTILE_SITE_KEY: 'test-sitekey', TURNSTILE_SECRET_KEY: 'test-secret-not-a-real-key',
     CONTACT_FROM: 'kontakt@school.test',
     CONTACT_TO: 'inbox@example.test', CONTACT_DB: binding };
-  const data = { name: 'Anna', email: 'anna@example.test', subject: 'Pytanie',
+  const data = { email: 'anna@example.test', subject: 'Pytanie',
     message: 'Chcę zapytać o nową piosenkę na szkolny występ.', website: '', token: 'test-token' };
   const calls = [];
   let verify = { success: true, hostname: 'school.test', action: 'contact' };
@@ -77,7 +77,7 @@ test('oversized streams, malformed JSON and wrong content type are rejected', as
 
 test('invalid fields and header injection attempts cannot reach email delivery', async () => {
   const f = fixture();
-  for (const patch of [{ name: 'A' }, { email: 'sender@example.test\r\nBcc: other@example.test' },
+  for (const patch of [{ email: '' }, { email: 'sender@example.test\r\nBcc: other@example.test' },
     { subject: 'Injected\nsubject' }, { message: 'short' }, { token: '' }]) {
     assert.equal((await f.send({ ...f.data, ...patch })).status, 400);
   }
@@ -102,9 +102,20 @@ test('verified submission sends only to configured recipient and uses replyTo', 
   assert.equal(f.mails[0].replyTo, 'anna@example.test');
   assert.equal(f.mails[0].from, f.env.CONTACT_FROM);
   assert(!f.mails[0].html); // Input stays plain text.
+  assert.equal(f.mails[0].text, `Adres do odpowiedzi: ${f.data.email}\nTemat: ${f.data.subject}\n\n${f.data.message}`);
   const rows = f.db.prepare('SELECT * FROM contact_rate_limits').all();
   assert.equal(rows.length, 1); assert.equal(rows[0].bucket.length, 64);
   assert(!JSON.stringify(rows).includes('192.0.2.5')); assert(!JSON.stringify(rows).includes('anna')); f.db.close();
+});
+
+test('legacy name and arbitrary extra fields are never forwarded to email', async () => {
+  const f = fixture();
+  try {
+    const result = await f.send({ ...f.data, name: 'Unused personal name', unexpected: 'unnecessary personal data' });
+    assert.equal(result.status, 200);
+    assert(!JSON.stringify(f.mails).includes('Unused personal name'));
+    assert(!JSON.stringify(f.mails).includes('unnecessary personal data'));
+  } finally { f.db.close(); }
 });
 
 test('atomic SQL limiter permits three requests and blocks the fourth', async () => {

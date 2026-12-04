@@ -20,7 +20,7 @@ createServer(async (req, res) => {
       const response = await (req.method === 'POST' ? onRequestPost : onRequestGet)({ request, env: {} });
       res.writeHead(response.status, Object.fromEntries(response.headers)); res.end(await response.text()); return;
     }
-    const name = decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname);
+    const name = decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname === '/prywatnosc' ? '/prywatnosc.html' : url.pathname);
     const target = path.resolve(root, '.' + name);
     if (!target.startsWith(path.resolve(root) + path.sep)) { res.writeHead(403); res.end(); return; }
     const data = await readFile(target);

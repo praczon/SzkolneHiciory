@@ -7,7 +7,7 @@ import { buildSite, projectRoot } from '../tools/build-site.mjs';
 
 async function fixture() {
   const root = await mkdtemp(path.join(os.tmpdir(), 'szkolne-seo-test-'));
-  for (const name of ['index.html', 'styles.css', 'app.js', 'contact.js', '_headers', 'assets']) {
+  for (const name of ['index.html', 'prywatnosc.html', 'styles.css', 'app.js', 'contact.js', '_headers', 'assets']) {
     await cp(path.join(projectRoot, name), path.join(root, name), { recursive: true });
   }
   await writeFile(path.join(root, '.env'), 'PRIVATE_KEY=not-for-deployment');
@@ -23,6 +23,9 @@ test('preview build stays noindex, has static songs, and excludes source/secrets
     const html = await readFile(path.join(output, 'index.html'), 'utf8');
     assert(html.includes('noindex, follow'));
     assert(!html.includes('rel="canonical"'));
+    const privacy = await readFile(path.join(output, 'prywatnosc.html'), 'utf8');
+    assert(privacy.includes('noindex, follow'));
+    assert(!privacy.includes('rel="canonical"'));
     assert(html.includes('href="https://www.youtube.com/watch?v=qEiEVDyPcsI"'));
     assert(html.includes('href="https://www.youtube.com/watch?v=ySdRRowFhBw"'));
     assert(!html.includes('mailto:')); assert(!html.includes('szkolnehiciory@gmail.com'));
@@ -43,10 +46,15 @@ test('real HTTPS origin produces coherent canonical, OG, schema and sitemap; pre
     assert(html.includes('content="https://school.test/assets/social-preview.png"'));
     assert(html.includes('"logo":"https://school.test/assets/logo.svg"'));
     assert((await readFile(path.join(output, 'sitemap.xml'), 'utf8')).includes('<loc>https://school.test/</loc>'));
+    const privacy = await readFile(path.join(output, 'prywatnosc.html'), 'utf8');
+    assert(privacy.includes('content="index, follow"'));
+    assert(privacy.includes('rel="canonical" href="https://school.test/prywatnosc"'));
+    assert((await readFile(path.join(output, 'sitemap.xml'), 'utf8')).includes('<loc>https://school.test/prywatnosc</loc>'));
     await writeFile(path.join(output, 'accidental-secret.txt'), 'must be removed by clean build');
     await buildSite({ root, siteUrl: '' });
     html = await readFile(path.join(output, 'index.html'), 'utf8');
     assert(!html.includes('https://school.test/'));
+    assert(!(await readFile(path.join(output, 'prywatnosc.html'), 'utf8')).includes('https://school.test/'));
     const names = await readdir(output);
     assert(!names.includes('sitemap.xml')); assert(!names.includes('accidental-secret.txt'));
     await assert.rejects(() => buildSite({ root, siteUrl: 'http://school.test' }));

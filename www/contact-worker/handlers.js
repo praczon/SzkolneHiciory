@@ -100,15 +100,13 @@ export async function handleContact(context, { fetchImpl = fetch, now = () => Da
   if (!body || typeof body !== 'object' || Array.isArray(body)) return json(400, { ok: false, message: 'Sprawdź dane formularza.' });
   // Silently discard a filled honeypot; do not make a provider request.
   if (typeof body.website === 'string' && body.website.trim()) return json(200, { ok: true });
-  const name = typeof body.name === 'string' ? body.name.trim() : '';
   const email = typeof body.email === 'string' ? body.email.trim() : '';
   const message = typeof body.message === 'string' ? body.message.trim() : '';
   const token = typeof body.token === 'string' ? body.token : '';
-  if (name.length < 2 || name.length > 80 || /[\r\n\x00]/.test(name) ||
-      email.length > 254 || !emailPattern.test(email) ||
+  if (email.length > 254 || !emailPattern.test(email) ||
       !subjects.has(body.subject) || message.length < 20 || message.length > 5000 ||
       message.includes('\x00') || !token || token.length > 2048) {
-    return json(400, { ok: false, message: 'Sprawdź imię, e-mail, temat i treść wiadomości (20–5000 znaków).' });
+    return json(400, { ok: false, message: 'Sprawdź e-mail, temat i treść wiadomości (20–5000 znaków).' });
   }
   const ip = request.headers.get('CF-Connecting-IP');
   if (!ip) return json(503, { ok: false, message: 'Nie udało się sprawdzić zgłoszenia. Spróbuj później.' });
@@ -134,7 +132,7 @@ export async function handleContact(context, { fetchImpl = fetch, now = () => Da
     const result = await withTimeout(() => env.EMAIL.send({
       from: env.CONTACT_FROM, to: env.CONTACT_TO, replyTo: email,
       subject: `[Szkolne Hiciory] ${body.subject}`,
-      text: `Imię: ${name}\nAdres do odpowiedzi: ${email}\nTemat: ${body.subject}\n\n${message}`,
+      text: `Adres do odpowiedzi: ${email}\nTemat: ${body.subject}\n\n${message}`,
     }), mailTimeoutMs);
     if (typeof result?.messageId !== 'string' || !result.messageId.trim()) throw new Error('mail-unaccepted');
     return json(200, { ok: true });

@@ -9,9 +9,9 @@
   <title>Szkolne Hiciory — piosenki dla dzieci do szkoły i przedszkola</title>
   <link rel="icon" href="assets/favicon.svg?v=iskra1" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/nunito-variable.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
   <script src="app.js?v=7" defer></script>
-  <script src="contact.js?v=1" defer></script>
+  <script src="contact.js?v=2" defer></script>
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pl_PL">
   <meta property="og:site_name" content="Szkolne Hiciory">
@@ -42,16 +42,16 @@
     <section id="o-projekcie" class="about-section wrap"><div class="about-note" aria-hidden="true">♪</div><div><p class="eyebrow">O NAS</p><h2>Wspomnienia często<br>zaczynają się od piosenki.</h2><p>Tworzymy piosenki na szkolne i przedszkolne uroczystości, święta oraz wspólne śpiewanie. To muzyczne miejsce dla dzieci, nauczycieli i rodziców — na wielką scenę, do małej sali i na dobry dzień. Śpiewajcie razem z nami!</p></div><img src="assets/mark.svg?v=iskra1" width="160" height="160" alt="" loading="lazy"></section>
     <section id="kontakt" class="contact-section wrap" aria-labelledby="contact-title"><div class="contact-card"><div class="contact-copy"><p class="eyebrow">KONTAKT I WSPÓŁPRACA</p><h2 id="contact-title">Masz pomysł na szkolny hicior?</h2><p>Pytanie, pomysł na piosenkę albo propozycja współpracy? Napisz do nas przez formularz.</p></div>
     <form id="contact-form" class="contact-form" action="/api/contact" method="post" aria-describedby="contact-status contact-note">
-      <div class="contact-fields"><label for="contact-name">Imię<input id="contact-name" name="name" autocomplete="given-name" required minlength="2" maxlength="80"></label><label for="contact-email">Twój e-mail<input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="254"></label></div>
+      <label for="contact-email">Twój e-mail<input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="254"></label>
       <div class="contact-field"><label for="contact-subject">Temat</label><select id="contact-subject" name="subject" required><option value="">Wybierz temat</option>Pomysł na piosenkę</option><option>Współpraca</option><option>Pytanie</option></select></div>
       <label for="contact-message">Wiadomość<textarea id="contact-message" name="message" rows="5" required minlength="20" maxlength="5000" placeholder="Napisz, w czym możemy pomóc…"></textarea></label>
       <div class="contact-trap" aria-hidden="true"><label>Strona internetowa<input name="website" tabindex="-1" autocomplete="off"></label></div>
-      <p class="contact-note" id="contact-note">Dane wykorzystamy do obsługi Twojej wiadomości. <a id="contact-privacy" hidden>Informacja o przetwarzaniu danych</a></p>
+      <p class="contact-note" id="contact-note">Twój e-mail, temat i treść wiadomości wykorzystamy do korespondencji. Administratorzy: Piotr Raczoń i Anna Jurkiewicz-Raczoń. <a id="contact-privacy" href="/prywatnosc">Prywatność i informacje o danych</a>.</p>
       <div id="contact-challenge"></div><button class="button primary" id="contact-submit" type="submit" disabled>Wyślij wiadomość</button>
       <p id="contact-status" class="contact-status" role="status" aria-live="polite">Do wysyłania wiadomości włącz JavaScript.</p>
     </form></div></section>
   </main>
-  <footer class="site-footer"><div class="wrap footer-inner"><a class="brand" href="#"><img src="assets/logo.svg?v=iskra1" width="420" height="150" alt="Szkolne Hiciory — wróć na początek"></a><div class="footer-links"><a href="https://www.youtube.com/@szkolnehiciory" target="_blank" rel="noopener noreferrer"><svg class="youtube-icon" aria-hidden="true"><use href="#icon-youtube"/></svg>YouTube<span class="sr-only"> — nowa karta</span></a><a href="#kontakt">Kontakt</a></div></div><div class="wrap footer-bottom"><span>Szkolne Hiciory</span><span>Piosenki dla dzieci do szkoły i przedszkola</span></div></footer>
+  <footer class="site-footer"><div class="wrap footer-inner"><a class="brand" href="#"><img src="assets/logo.svg?v=iskra1" width="420" height="150" alt="Szkolne Hiciory — wróć na początek"></a><div class="footer-links"><a href="https://www.youtube.com/@szkolnehiciory" target="_blank" rel="noopener noreferrer"><svg class="youtube-icon" aria-hidden="true"><use href="#icon-youtube"/></svg>YouTube<span class="sr-only"> — nowa karta</span></a><a href="#kontakt">Kontakt</a><a href="/prywatnosc">Prywatność</a></div></div><div class="wrap footer-bottom"><span>Szkolne Hiciory</span><span>Piosenki dla dzieci do szkoły i przedszkola</span></div></footer>
   <dialog id="song-dialog" aria-labelledby="dialog-title"><button class="dialog-close" type="button" aria-label="Zamknij podgląd">×</button><div id="dialog-content"></div></dialog>
 </body>
 </html>

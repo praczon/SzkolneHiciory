@@ -42,14 +42,16 @@ export async function buildSite({ root = projectRoot, output = path.join(root, '
       schema.logo = new URL('assets/logo.svg', base).href;
       return `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`;
     });
-    await writeFile(path.join(output, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${escape(url)}</loc></url></urlset>\n`);
+    await writeFile(path.join(output, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${escape(url)}</loc></url><url><loc>${escape(new URL('prywatnosc', base).href)}</loc></url></urlset>\n`);
   }
   await writeFile(path.join(output, 'index.html'), html);
   await writeFile(path.join(output, 'robots.txt'), `User-agent: *\nAllow: /\n${base ? `Sitemap: ${new URL('sitemap.xml', base).href}\n` : '# Preview: indexing is disabled by the HTML robots meta tag.\n'}`);
   await writeFile(path.join(output, '_routes.json'), JSON.stringify({ version: 1, include: ['/api/contact'], exclude: [] }, null, 2));
-  // Operator supplies this document before enabling the form; no invented legal data.
-  try { await cp(path.join(root, 'prywatnosc.html'), path.join(output, 'prywatnosc.html')); }
-  catch (error) { if (error.code !== 'ENOENT') throw error; }
+  // The privacy notice is a required runtime page, with the same preview policy.
+  let privacy = await readFile(path.join(root, 'prywatnosc.html'), 'utf8');
+  privacy = privacy.replace(/<meta name="robots" content="[^"]*">/, `<meta name="robots" content="${base ? 'index, follow' : 'noindex, follow'}">`);
+  if (base) privacy = privacy.replace('</head>', `<link rel="canonical" href="${escape(new URL('prywatnosc', base).href)}">\n</head>`);
+  await writeFile(path.join(output, 'prywatnosc.html'), privacy);
   return { output, production: Boolean(base) };
 }
 

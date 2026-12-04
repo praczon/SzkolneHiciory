@@ -24,7 +24,7 @@ contactForm.addEventListener('submit', async event => {
   try {
     const response = await fetch('/api/contact', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name: fields.get('name'), email: fields.get('email'),
+      body: JSON.stringify({ email: fields.get('email'),
         subject: fields.get('subject'), message: fields.get('message'), website: fields.get('website'), token }),
       signal: AbortSignal.timeout(20000),
     });
