@@ -24,12 +24,12 @@ Architektura: Pages `functions/api/contact.js` przekazuje oryginalny request prz
 - Turnstile: utworzony widget „Szkolne Hiciory — kontakt”, Managed, hostname szkolnehiciory.pl; bez pre-clearance. Klucza sekretnego nie zapisano w repozytorium.
 - D1: szkolne-hiciory-contact, 24fcfa08-2070-4641-8d75-f87f1fb70109, jurysdykcja eu. Tabela i indeks z migrations/0001_contact_rate_limits.sql utworzone przez konsolę.
 - Nowy backend: 20 testów całego projektu i kompilacja Wrangler dry-run poprawne.
-- Backend i binding Pages nie są jeszcze wdrożone. Dotychczasowa autoryzacja Wrangler ma pages:write, ale nie workers_scripts:write.
+- Backend wdrożono po zatwierdzeniu rozszerzonej autoryzacji Wrangler. Worker bez publicznych routes i workers.dev. Pages production ma binding CONTACT_SERVICE do szkolne-hiciory-contact. Zapisano serwerowo klucze Turnstile, CONTACT_FROM i CONTACT_TO. CONTACT_PRIVACY_URL pozostaje nieustawiony: formularz celowo wyłączony do przygotowania informacji o danych.
 - Brakuje danych administratora do rzeczywistej informacji o prywatności. Nie publikować fikcyjnych danych ani nie włączać formularza z nieistniejącym dokumentem.
 
 ### Pozostała konfiguracja
 
-1. Rozszerzyć autoryzację Wrangler o zapis skryptów Workers na tym samym koncie. Nie tworzyć publicznego endpointu wysyłkowego.
+1. Autoryzacja zapisu Workers jest już zatwierdzona. Nie tworzyć publicznego endpointu wysyłkowego. keep_vars=true chroni ustawienia zapisane przez panel przy kolejnych deployach.
 2. Wdrożyć Worker z contact-worker/wrangler.jsonc. Skonfigurować wyłącznie na serwerze:
 
 | Zmienna | Znaczenie |

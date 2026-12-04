@@ -4,6 +4,7 @@
   "account_id": "420cb751d194b641ec3a1b2f4dd7855d",
   "compatibility_date": "2026-12-01",
   "workers_dev": false,
+  "keep_vars": true,
   "preview_urls": false,
   "send_email": [{ "name": "EMAIL" }],
   "d1_databases": [{
