@@ -1,6 +1,6 @@
 # Uruchomienie strony i formularza
 
-Docelowy adres potwierdzony przez użytkownika: https://szkolnehiciory.pl. Wdrożono na istniejący hosting Cloudflare Pages; DNS nie zmieniano. Użytkownik nie ma jeszcze usługi wysyłkowej. Kod jest przygotowany pod Resend.
+Docelowy adres potwierdzony przez użytkownika: https://szkolnehiciory.pl. Wdrożono na istniejący hosting Cloudflare Pages; DNS nie zmieniano. Wysyłka formularza korzysta z Cloudflare Email Service, bez Resend. Stan aktywacji opisano poniżej.
 
 ## Cloudflare Pages
 
@@ -13,27 +13,41 @@ Docelowy adres potwierdzony przez użytkownika: https://szkolnehiciory.pl. Wdro�
 
 `site.config.json` zawiera publiczną domenę. Produkcyjny build tworzy canonical, og:url, absolutny og:image, logo/url w Organization, sitemap.xml i robots.txt dla tego adresu. Wersja robocza pozostaje noindex. Nie jest to dowód wdrożenia ani zaindeksowania przez Google.
 
-## Formularz — konfiguracja wymagana przed aktywacją
+## Formularz — Cloudflare Email Service
 
-1. Załóż usługę Resend i zweryfikuj własną domenę nadawczą. Nie używaj adresu odwiedzającego jako `from`; trafia on do `reply_to`.
-2. Utwórz Turnstile dla `szkolnehiciory.pl`. Po stronie klienta używany jest publiczny sitekey, action `contact`. Sekret jest wyłącznie w zmiennych Cloudflare.
-3. Utwórz D1, wykonaj `migrations/0001_contact_rate_limits.sql` i przypnij bazę jako `CONTACT_DB` do Pages Functions. To limiter prób: 3 próby w stałym oknie 10 minut. Baza nie przechowuje wiadomości, imienia, e-maila ani surowego IP; przechowuje tymczasowy klucz HMAC i licznik. Stare wpisy są usuwane przy zgłoszeniach; przy braku ruchu ostatnie wpisy pozostają do kolejnego zgłoszenia lub ręcznego/scheduled czyszczenia.
-4. Przygotuj rzeczywistą informację o przetwarzaniu danych z danymi operatora. Dodaj plik `www/prywatnosc.html` lub udostępnij dokument na tej samej domenie. Build kopiuje `prywatnosc.html`, jeśli istnieje. Nie wygenerowano fikcyjnych danych administratora ani zapewnienia zgodności prawnej.
-5. Ustaw zmienne produkcyjne (szablon `.env.example`):
+Architektura: Pages `functions/api/contact.js` przekazuje oryginalny request przez binding `CONTACT_SERVICE` do prywatnego Workera `szkolne-hiciory-contact`. Worker nie ma publicznego workers.dev ani routes. W nim działają walidacja, Turnstile, limiter D1 i binding `EMAIL.send`. Adres odwiedzającego jest `replyTo`, nadawca i jedyny odbiorca są ustawieniami serwera. Wiadomości pozostają zwykłym tekstem.
 
-| Zmienna | Wartość / przeznaczenie |
+### Stan 4 grudnia 2026
+
+- Email Sending dla szkolnehiciory.pl: Enabled, DNS Configured (dodano rekordy cf-bounce, DKIM i DMARC; istniejących rekordów WWW nie zmieniano).
+- Skrzynka odbiorcza konta marki: Verified. Wysyłka tylko do zweryfikowanych adresów, plan Free.
+- Turnstile: utworzony widget „Szkolne Hiciory — kontakt”, Managed, hostname szkolnehiciory.pl; bez pre-clearance. Klucza sekretnego nie zapisano w repozytorium.
+- D1: szkolne-hiciory-contact, 24fcfa08-2070-4641-8d75-f87f1fb70109, jurysdykcja eu. Tabela i indeks z migrations/0001_contact_rate_limits.sql utworzone przez konsolę.
+- Nowy backend: 20 testów całego projektu i kompilacja Wrangler dry-run poprawne.
+- Backend i binding Pages nie są jeszcze wdrożone. Dotychczasowa autoryzacja Wrangler ma pages:write, ale nie workers_scripts:write.
+- Brakuje danych administratora do rzeczywistej informacji o prywatności. Nie publikować fikcyjnych danych ani nie włączać formularza z nieistniejącym dokumentem.
+
+### Pozostała konfiguracja
+
+1. Rozszerzyć autoryzację Wrangler o zapis skryptów Workers na tym samym koncie. Nie tworzyć publicznego endpointu wysyłkowego.
+2. Wdrożyć Worker z contact-worker/wrangler.jsonc. Skonfigurować wyłącznie na serwerze:
+
+| Zmienna | Znaczenie |
 | --- | --- |
-| `SITE_URL` | `https://szkolnehiciory.pl` |
-| `TURNSTILE_SITE_KEY` | publiczny klucz widgetu |
-| `TURNSTILE_SECRET_KEY` | sekret, wyłącznie po stronie serwera |
-| `RESEND_API_KEY` | sekret usługi wysyłkowej |
-| `CONTACT_FROM` | nadawca z domeny zweryfikowanej w Resend |
-| `CONTACT_TO` | docelowa skrzynka, niewysyłana do przeglądarki |
-| `CONTACT_PRIVACY_URL` | rzeczywisty adres dokumentu na tej samej domenie |
+| SITE_URL | https://szkolnehiciory.pl |
+| TURNSTILE_SITE_KEY | publiczny klucz widgetu |
+| TURNSTILE_SECRET_KEY | sekret Turnstile |
+| CONTACT_FROM | własny nadawca z aktywowanej domeny |
+| CONTACT_TO | zweryfikowana skrzynka odbiorcza marki |
+| CONTACT_PRIVACY_URL | istniejąca informacja o danych na tej samej domenie |
 
-Nie zapisuj kluczy w repozytorium, kodzie HTML, plikach publicznych ani w czacie. Po zmianie bindingów/zmiennych wykonaj ponowne wdrożenie.
+3. Worker: binding EMAIL typu send_email oraz CONTACT_DB wskazujący powyższy D1 (są w konfiguracji). Pages: service binding CONTACT_SERVICE do szkolne-hiciory-contact, środowisko production. Pages nie obsługuje natywnego send_email, dlatego potrzebuje osobnego Workera.
+4. Opublikować rzeczywiste prywatnosc.html, następnie zbudować i wdrożyć Pages ponownie z www/. Build kopiuje dokument, jeśli istnieje.
+5. Zweryfikować działanie na domenie własnej. pages.dev pozostanie z formularzem niedostępnym, ponieważ backend wymaga dokładnego SITE_URL. Nie rozszerzać originów dla wygody testów.
 
-`GET /api/contact` ujawnia jedynie dostępność formularza, publiczny sitekey i adres informacji o danych. Brak któregokolwiek ustawienia wyłącza wysyłkę. `POST` sprawdza origin, format i rozmiar, pola, honeypot, limiter i Turnstile (success + hostname + action). Dopiero wtedy zleca wysyłkę. Sukces znaczy przyjęcie przez API dostawcy, nie gwarantuje dostarczenia do skrzynki ani odczytania.
+Limit: trzy próby w stałym oknie 10 minut. D1 przechowuje tylko tymczasowy HMAC i licznik, bez surowego IP i treści. Stare wpisy są usuwane przy zgłoszeniach; bez ruchu pozostają do kolejnej próby lub czyszczenia operatora. Timeout wysyłki nie anuluje operacji po stronie bindingu, więc wynik jest niepewny: backend zwraca błąd i nie ponawia automatycznie.
+
+GET /api/contact ujawnia tylko dostępność, publiczny klucz widgetu i URL informacji o danych. Bez pełnej konfiguracji formularz pozostaje wyłączony. POST sprawdza origin, format/rozmiar, pola, honeypot, limiter i Turnstile (hostname/action). Sukces wymaga messageId od Cloudflare, nie gwarantuje odczytania wiadomości.
 
 ## Sprawdzenie po podłączeniu
 
@@ -53,9 +67,9 @@ npm run build
 npm run preview
 ```
 
-Podgląd pod http://127.0.0.1:8765 świadomie nie odczytuje sekretów i nie wysyła wiadomości. Testy API korzystają z SQLite w pamięci i atrap Cloudflare/Resend. Nie zastępują próby dostarczenia maila i Turnstile na produkcji.
+Podgląd pod http://127.0.0.1:8765 świadomie nie odczytuje sekretów i nie wysyła wiadomości. Testy API korzystają z SQLite w pamięci i atrap Cloudflare Email Service. Nie zastępują próby dostarczenia maila i Turnstile na produkcji.
 
-Źródła: [Pages bindings](https://developers.cloudflare.com/pages/functions/bindings/), [walidacja Turnstile](https://developers.cloudflare.com/turnstile/get-started/server-side-validation/), [Resend Send Email](https://resend.com/docs/api-reference/emails/send-email).
+Źródła: [Pages bindings](https://developers.cloudflare.com/pages/functions/bindings/), [walidacja Turnstile](https://developers.cloudflare.com/turnstile/get-started/server-side-validation/), [Cloudflare Email Workers API](https://developers.cloudflare.com/email-service/api/send-emails/workers-api/).
 
 ## Wdrożenie 2 grudnia 2026
 

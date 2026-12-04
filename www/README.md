@@ -33,7 +33,7 @@ Miniatury są pobierane z YouTube. Odtwarzacz youtube-nocookie pojawia się dopi
 
 ## Formularz
 
-Kontakt zastąpiony formularzem. Adres odbiorcy nie jest w bieżącym HTML, JSON-LD ani JS. Obsługa Cloudflare Pages Functions i Resend: functions/api/contact.js. Walidacja, honeypot, kontrola origin, serwerowy Turnstile (hostname/action) i atomiczny limiter w D1. Bez konfiguracji formularz pokazuje niedostępność, a API odmawia wysyłki. Użytkownik nie ma jeszcze usługi wysyłkowej — nie wykonano prawdziwego testu dostarczenia. Zmienne i kroki opisano w DEPLOYMENT.md i .env.example. Nie zapisuj sekretów w Git ani w czacie.
+Kontakt zastąpiony formularzem. Pages functions/api/contact.js przekazuje request do prywatnego Workera contact-worker/ przez CONTACT_SERVICE. Wysyłka: Cloudflare Email Service, bez Resend. Walidacja, honeypot, kontrola origin, Turnstile i atomiczny limiter D1. Bez konfiguracji formularz pozostaje niedostępny. Nie wykonano jeszcze rzeczywistego testu dostarczenia. Stan aktywacji i wymagane ustawienia: DEPLOYMENT.md oraz .env.example. Nie zapisuj sekretów w Git ani w czacie.
 
 ## Zasoby i dokumentacja
 
