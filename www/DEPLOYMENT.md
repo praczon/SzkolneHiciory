@@ -90,3 +90,18 @@ Potwierdzono HTTP 200 na domenie, właściwy canonical /prywatnosc, CSP, dwa lin
 - Korespondencja wyłącznie do obsługi kontaktu, bez newslettera i marketingu. Usuwać ręcznie najpóźniej 12 miesięcy po zamknięciu sprawy; obejmuje to archiwum i kopie pozostające w skrzynce. Nie dodano automatycznego mechanizmu usuwania Gmail.
 - Buy Me a Coffee opisano warunkowo jako planowaną zewnętrzną usługę (Publisherr Inc, płatności Stripe). Przed uruchomieniem profilu uaktualnić ten fragment i faktyczny link; nie dodano widżetu ani formularza płatności. Okresy przechowywania dokumentów wsparcia zależą od powstałych obowiązków prawnych.
 - Przy zmianie usług, analityki, cookies, zasad kontaktu lub administratorów zaktualizować dokument i datę. Nie deklarować braku przekazywania danych do Google: miniatury są zewnętrzne, odtwarzacz youtube-nocookie włącza się po kliknięciu.
+
+## SEO i kontakt domenowy — 4 grudnia 2026
+
+Kod 91f40c9, wdrożenie https://5a46f0ed.szkolne-hiciory.pages.dev/. Poniższe informacje zastępują wcześniejszy stan miniaturek, kontaktu i testu poczty.
+
+- /prywatnosc podaje kontakt@szkolnehiciory.pl. Email Routing Enabled, aktywna reguła aliasu do zweryfikowanego szkolnehiciory@gmail.com; dodane trzy MX domeny, DKIM cf2024-1 i SPF. Istniejące Email Sending i WWW zachowane. Alias nie jest osobną skrzynką; nie konfigurowano nowego aliasu wysyłania w Gmail.
+- Użytkownik potwierdził odbiór wiadomości z formularza na Gmailu. To rzeczywista walidacja dostarczenia formularza; nie jest testem bezpośredniego maila na nowy alias.
+- Bulk Redirects: lista szkolne_hiciory_canonical (10f9facdbb29400ea7c6933d94dc678a), reguła „Szkolne Hiciory — główna domena” (b487615c39174998aa797cd860a5d55b), Enabled. HTTPS www i szkolne-hiciory.pages.dev przekierowują 301 na https://szkolnehiciory.pl/. Zachowanie query, dopasowanie podścieżek i zachowanie ich sufiksów włączone. Bez middleware dla ruchu statycznego; HTTP już przekierowywało na HTTPS.
+- Build zawiera 404.html: nieistniejące adresy zwracają prawdziwe 404. Strona błędu noindex, poza mapą. Mapa: /, /prywatnosc i obie /piosenki/..., własne canonical i index/follow na produkcji.
+- Podstrony piosenek: iframe youtube-nocookie w początkowym HTML i VideoObject. Daty z oficjalnych watch pages: qEiEVDyPcsI — 2026-11-29T14:53:16-08:00, ySdRRowFhBw — 2026-11-29T14:51:42-08:00. Lokalne miniatury 480/768/1280. Główna nadal odtwarza jednym kliknięciem; nowe „O piosence” prowadzi do podstron. Prywatność opisuje oba sposoby wczytywania odtwarzacza oraz lokalne miniatury.
+- Search Console sc-domain:szkolnehiciory.pl na koncie szkolnehiciory@gmail.com zweryfikowane przez TXT google-site-verification (nie usuwać). Mapa przesłana pomyślnie. Inspekcja głównej: wykryta, obecnie niezindeksowana. Google potwierdził przyjęcie prośby do priorytetowej kolejki indeksowania; nie oznacza to zakończonego indeksowania.
+
+Weryfikacja: 21 testów poprawnych, produkcyjny build, poprawny JSON-LD filmów, podgląd desktop/390 px bez poziomego przewijania, działający modal i zamknięcie. Na żywo cztery HTTP 200, canonical, cztery URL-e sitemapy, API available=true, HTTP 404 dla losowego adresu i 301 ze ścieżką/query. Cloudflare automatycznie maskuje publiczne adresy e-mail w HTML, a przeglądarka poprawnie je odsłania.
+
+PageSpeed mobile po zmianach: 89 wydajność, 100 dostępność, 100 dobre praktyki, 100 SEO; LCP 3,6 s, FCP 1,7 s, TBT 0 ms, CLS 0. Przed 86/96/100/100, LCP 4,0 s. Pojedynczy pomiar laboratoryjny, bez CrUX; nie uznano pełnego CWV ani pozycji Google za potwierdzone. Raport: https://pagespeed.web.dev/analysis/https-szkolnehiciory-pl/gha9yi0oaethmrxn7l82kc?form_factor=mobile. Możliwa dalsza kompresja obrazów.
