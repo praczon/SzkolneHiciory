@@ -2,7 +2,7 @@
 
 Repo: https://github.com/praczon/SzkolneHiciory.git. Główny checkout F:/CODEX/REPOS/SzkolneHiciory, strona w www/. Domena https://szkolnehiciory.pl. Hosting Cloudflare Pages szkolne-hiciory, ręczny deploy przez Wrangler z www/, output dist, funkcje z www/functions/.
 
-Splot prywatny: projekt „2. Strona WWW”, ID c660dff9-5479-4759-9961-8629928eb933, workspace private_8192b027-0da3-4f4d-b4c5-c0b8a1ee872c. Statusy i checklisty odświeżono 6 grudnia 2026; PDF-y i krótkie materiały promocyjne są najbliższym zadaniem w projekcie 3.
+Splot prywatny: projekt „2. Strona WWW”, ID c660dff9-5479-4759-9961-8629928eb933, workspace private_8192b027-0da3-4f4d-b4c5-c0b8a1ee872c. Statusy i checklisty odświeżono 6 grudnia 2026. PDF-y oraz sekcje tekstów i pobierania odhaczone; krótkie materiały promocyjne są następną częścią zadania w projekcie 3. Kalendarz i osobne podkłady pozostają otwarte.
 
 ## Zatwierdzony wygląd
 
@@ -21,6 +21,10 @@ Formularz: prywatny Worker szkolne-hiciory-contact, binding CONTACT_SERVICE w Pa
 Search Console: sc-domain:szkolnehiciory.pl, konto marki szkolnehiciory@gmail.com, własność zweryfikowana przez rekord TXT (nie usuwać google-site-verification w DNS). Mapa przesłana pomyślnie, prośba o indeksowanie głównej przyjęta. Inspekcja: wykryta, obecnie niezindeksowana. Nie potwierdzono jeszcze zakończonego indeksowania ani wyników rozszerzonych.
 
 PageSpeed mobile po zmianach: 89 wydajność / 100 dostępność / 100 dobre praktyki / 100 SEO, LCP 3,6 s; poprzednio 86/96/100/100 i LCP 4,0 s. Brak danych CrUX. Raport i ograniczenia w SEO_REVIEW.md.
+
+## Teksty PDF — 6 grudnia 2026
+
+Kod 8036fb8 opublikowany jako Cloudflare Pages db075fc3. Na obu podstronach działa „Pobierz tekst PDF”. Potwierdzono HTTP 200, application/pdf, Content-Disposition attachment i zgodność SHA-256 z plikami źródłowymi. Każdy PDF ma 1 stronę A4, kompletny tekst zgodny z finalnymi SRT, poprawne polskie znaki i sprawdzony render. 21 testów i produkcyjny build poprawne. Zachowano rozwijany tekst i kopiowanie dodane w ef03839.
 
 ## Punkty wejścia i polecenia
 

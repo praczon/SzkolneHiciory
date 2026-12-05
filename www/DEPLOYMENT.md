@@ -105,3 +105,9 @@ Kod 91f40c9, wdrożenie https://5a46f0ed.szkolne-hiciory.pages.dev/. Poniższe i
 Weryfikacja: 21 testów poprawnych, produkcyjny build, poprawny JSON-LD filmów, podgląd desktop/390 px bez poziomego przewijania, działający modal i zamknięcie. Na żywo cztery HTTP 200, canonical, cztery URL-e sitemapy, API available=true, HTTP 404 dla losowego adresu i 301 ze ścieżką/query. Cloudflare automatycznie maskuje publiczne adresy e-mail w HTML, a przeglądarka poprawnie je odsłania.
 
 PageSpeed mobile po zmianach: 89 wydajność, 100 dostępność, 100 dobre praktyki, 100 SEO; LCP 3,6 s, FCP 1,7 s, TBT 0 ms, CLS 0. Przed 86/96/100/100, LCP 4,0 s. Pojedynczy pomiar laboratoryjny, bez CrUX; nie uznano pełnego CWV ani pozycji Google za potwierdzone. Raport: https://pagespeed.web.dev/analysis/https-szkolnehiciory-pl/gha9yi0oaethmrxn7l82kc?form_factor=mobile. Możliwa dalsza kompresja obrazów.
+
+## Teksty do druku — 6 grudnia 2026
+
+Kod 8036fb8 wdrożony jako https://db075fc3.szkolne-hiciory.pages.dev/ na istniejącej domenie. Dodano dwa bezpłatne PDF-y w assets/lyrics i przyciski pobierania na podstronach obu utworów. Każdy plik ma 1 stronę A4, logo, pełne powtórzenia refrenów i QR do piosenki. Generator tools/build-lyrics-pdfs.py korzysta z tych samych tekstów HTML co strona. Zachowano rozwijanie i kopiowanie tekstu z ef03839.
+
+Weryfikacja: 21 testów poprawnych, produkcyjny build, dokładna zgodność tekstów z finalnymi SRT, polskie znaki i render każdej strony. Przyciski sprawdzono w przeglądarce. Na domenie oba PDF-y zwracają HTTP 200, application/pdf, Content-Disposition attachment i nagłówek Link z canonical do właściwej podstrony. Sumy SHA-256 opublikowanych plików zgadzają się ze źródłowymi; oba linki są w opublikowanym HTML. Splot: odhaczono PDF-y, sekcje tekstów i pobierania; klipy promocyjne, kalendarz i osobne podkłady pozostają otwarte.
