@@ -4,17 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#533A71">
-  <meta name="description" content="Zostaw nam po prostu czas — świąteczna piosenka dla dzieci z napisami karaoke. Posłuchaj i poznaj pomysły na wspólne śpiewanie w szkole, przedszkolu i domu.">
+  <meta name="description" content="Zostaw nam po prostu czas — Świąteczna piosenka dla dzieci o wspólnym czasie. Przeczytaj pełny tekst i zaśpiewaj z nagraniem karaoke.">
   <meta name="robots" content="noindex, follow">
-  <title>Zostaw nam po prostu czas — piosenka świąteczna | Szkolne Hiciory</title>
+  <title>Zostaw nam po prostu czas — tekst i karaoke | Szkolne Hiciory</title>
   <link rel="icon" href="/assets/favicon.svg?v=iskra1" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/nunito-variable.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=9">
+  <link rel="stylesheet" href="/styles.css?v=10">
+  <script src="/lyrics.js?v=1" defer></script>
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pl_PL">
   <meta property="og:site_name" content="Szkolne Hiciory">
   <meta property="og:title" content="Zostaw nam po prostu czas — Szkolne Hiciory">
-  <meta property="og:description" content="Świąteczna piosenka dla dzieci z napisami karaoke i pomysłami na wspólne śpiewanie.">
+  <meta property="og:description" content="Świąteczna piosenka dla dzieci o wspólnym czasie. Przeczytaj pełny tekst i zaśpiewaj z nagraniem karaoke.">
   <meta property="og:image" content="https://szkolnehiciory.pl/assets/songs/qEiEVDyPcsI-1280.jpg">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="720">
@@ -36,13 +37,66 @@
       <p class="eyebrow">ŚWIĄTECZNE SPOTKANIE · 2:02</p>
       <h1>Zostaw nam po prostu czas</h1>
       <p class="song-summary">Świąteczna piosenka dla dzieci do wspólnego śpiewania w szkole, przedszkolu i w domu. W filmie znajdziesz napisy karaoke.</p>
+      <a class="song-detail-link song-lyrics-jump" href="#tekst">Przejdź do tekstu</a>
     </header>
 
-    <div class="song-watch">
+    <div class="song-watch" id="nagranie">
       <iframe width="1280" height="720" src="https://www.youtube-nocookie.com/embed/qEiEVDyPcsI?playsinline=1&amp;rel=0" title="Zostaw nam po prostu czas — piosenka z napisami karaoke" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
     </div>
     <p class="song-video-note">Film odtwarza YouTube. <a href="/prywatnosc#youtube">Informacje o odtwarzaczu i prywatności</a>.</p>
     <div class="song-actions"><a class="button primary" href="https://www.youtube.com/watch?v=qEiEVDyPcsI" target="_blank" rel="noopener noreferrer">Otwórz film na YouTube<span class="sr-only"> — nowa karta</span></a></div>
+
+    <details class="song-lyrics" id="tekst">
+      <summary><h2>Tekst piosenki</h2></summary>
+      <div class="song-lyrics-body">
+        <div class="song-lyrics-tools">
+          <button type="button" class="button song-copy-button" data-copy-lyrics hidden>Kopiuj tekst</button>
+          <a class="song-detail-link" href="#nagranie">Wróć do nagrania</a>
+        </div>
+        <p class="song-copy-status" role="status" data-copy-status></p>
+        <label class="song-copy-fallback" data-copy-fallback hidden>
+          Tekst do skopiowania
+          <textarea rows="6" readonly></textarea>
+        </label>
+        <div class="song-lyric-part">
+          <h3>Zwrotka 1</h3>
+          <p>Już koperta jest gotowa,<br>
+            już na kartce pierwsze słowa.<br>
+            Skreślam klocki, gry i misie,<br>
+            coś innego marzy mi się.</p>
+        </div>
+        <div class="song-lyric-part is-chorus">
+          <h3>Refren</h3>
+          <p>To mój list bez listy prezentów,<br>
+            tylko jedną prośbę mam:<br>
+            niech się dzisiaj nikt nie spieszy,<br>
+            niech nikt nie zostaje sam!</p>
+          <p>Niech nie dzwonią telefony,<br>
+            niech nikt nie pogania nas.<br>
+            Mikołaju, pod choinką<br>
+            ZOSTAW NAM PO PROSTU CZAS!</p>
+        </div>
+        <div class="song-lyric-part">
+          <h3>Zwrotka 2</h3>
+          <p>Z tatą zbuduję bałwana,<br>
+            z mamą zagram w gry do rana.<br>
+            Z babcią zagram w zgadywanki,<br>
+            z dziadkiem zrobię wycinanki.</p>
+          <p>O-o-o!</p>
+        </div>
+        <div class="song-lyric-part is-chorus">
+          <h3>Refren</h3>
+          <p>To mój list bez listy prezentów,<br>
+            tylko jedną prośbę mam:<br>
+            niech się dzisiaj nikt nie spieszy,<br>
+            niech nikt nie zostaje sam!</p>
+          <p>Niech nie dzwonią telefony,<br>
+            niech nikt nie pogania nas.<br>
+            MIKOŁAJU, POD CHOINKĄ<br>
+            ZOSTAW NAM PO PROSTU CZAS!</p>
+        </div>
+      </div>
+    </details>
 
     <article class="song-article" aria-label="Pomysły na wspólne śpiewanie">
       <section class="privacy-section" aria-labelledby="okazje-title">
@@ -58,10 +112,6 @@
           <li>Ustalcie wspólny sygnał rozpoczęcia. Na próbę możecie też wybrać proste gesty, które wymyślicie razem.</li>
           <li>Na zakończenie zaśpiewajcie piosenkę od początku do końca i porozmawiajcie o tym, co pomogło Wam śpiewać razem.</li>
         </ul>
-      </section>
-      <section class="privacy-section" aria-labelledby="karaoke-title">
-        <h2 id="karaoke-title">Gdzie jest tekst do śpiewania?</h2>
-        <p>Napisy karaoke są dostępne w filmie powyżej. Pomagają śledzić tekst podczas słuchania i kolejnych prób. Odtwarzacz możesz powiększyć do pełnego ekranu, aby grupa łatwiej widziała napisy. Jeśli film się nie uruchamia, skorzystaj z przycisku „Otwórz film na YouTube”.</p>
       </section>
       <aside class="privacy-section song-related" aria-labelledby="dalej-title">
         <h2 id="dalej-title">Szukasz piosenki na mikołajki?</h2>

@@ -4,17 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#533A71">
-  <meta name="description" content="Mikołaju, wskakuj w sanie! — folkowa piosenka dla dzieci na mikołajki z napisami karaoke. Posłuchaj i przygotuj wspólne śpiewanie w szkole, przedszkolu lub domu.">
+  <meta name="description" content="Mikołaju, wskakuj w sanie! — Folkowa piosenka dla dzieci na mikołajki. Przeczytaj pełny tekst i zaśpiewaj z nagraniem karaoke.">
   <meta name="robots" content="noindex, follow">
-  <title>Mikołaju, wskakuj w sanie! — piosenka na mikołajki | Szkolne Hiciory</title>
+  <title>Mikołaju, wskakuj w sanie! — tekst i karaoke | Szkolne Hiciory</title>
   <link rel="icon" href="/assets/favicon.svg?v=iskra1" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/nunito-variable.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=9">
+  <link rel="stylesheet" href="/styles.css?v=10">
+  <script src="/lyrics.js?v=1" defer></script>
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pl_PL">
   <meta property="og:site_name" content="Szkolne Hiciory">
   <meta property="og:title" content="Mikołaju, wskakuj w sanie! — Szkolne Hiciory">
-  <meta property="og:description" content="Folkowa piosenka dla dzieci na mikołajki, z napisami karaoke i pomysłami na wspólne śpiewanie.">
+  <meta property="og:description" content="Folkowa piosenka dla dzieci na mikołajki. Przeczytaj pełny tekst i zaśpiewaj z nagraniem karaoke.">
   <meta property="og:image" content="https://szkolnehiciory.pl/assets/songs/ySdRRowFhBw-1280.jpg">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="720">
@@ -36,13 +37,78 @@
       <p class="eyebrow">MIKOŁAJKI · FOLK · 2:18</p>
       <h1>Mikołaju, wskakuj w sanie!</h1>
       <p class="song-summary">Folkowa piosenka dla dzieci na spotkanie z Mikołajem. Zaśpiewajcie ją w szkole, przedszkolu lub w domu, korzystając z napisów karaoke w filmie.</p>
+      <a class="song-detail-link song-lyrics-jump" href="#tekst">Przejdź do tekstu</a>
     </header>
 
-    <div class="song-watch">
+    <div class="song-watch" id="nagranie">
       <iframe width="1280" height="720" src="https://www.youtube-nocookie.com/embed/ySdRRowFhBw?playsinline=1&amp;rel=0" title="Mikołaju, wskakuj w sanie! — piosenka z napisami karaoke" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
     </div>
     <p class="song-video-note">Film odtwarza YouTube. <a href="/prywatnosc#youtube">Informacje o odtwarzaczu i prywatności</a>.</p>
     <div class="song-actions"><a class="button primary" href="https://www.youtube.com/watch?v=ySdRRowFhBw" target="_blank" rel="noopener noreferrer">Otwórz film na YouTube<span class="sr-only"> — nowa karta</span></a></div>
+
+    <details class="song-lyrics" id="tekst">
+      <summary><h2>Tekst piosenki</h2></summary>
+      <div class="song-lyrics-body">
+        <div class="song-lyrics-tools">
+          <button type="button" class="button song-copy-button" data-copy-lyrics hidden>Kopiuj tekst</button>
+          <a class="song-detail-link" href="#nagranie">Wróć do nagrania</a>
+        </div>
+        <p class="song-copy-status" role="status" data-copy-status></p>
+        <label class="song-copy-fallback" data-copy-fallback hidden>
+          Tekst do skopiowania
+          <textarea rows="6" readonly></textarea>
+        </label>
+        <div class="song-lyric-part">
+          <h3>Wstęp</h3>
+          <p>RAZ! DWA!<br>
+            RAZ, DWA, TRZY, CZTERY!<br>
+            MIKOŁAJ I RENIFERY!</p>
+        </div>
+        <div class="song-lyric-part">
+          <h3>Zwrotka 1</h3>
+          <p>Na podwórku biały puch,<br>
+            a na niebie wielki ruch!<br>
+            Rudolf daje czadu dziś,<br>
+            aż się budzi polarny miś!</p>
+          <p>Elfy pakują wielki wór,<br>
+            sanie już sięgają chmur!<br>
+            Mikołaj poprawia pas,<br>
+            na prezenty nadszedł czas!</p>
+        </div>
+        <div class="song-lyric-part is-chorus">
+          <h3>Refren</h3>
+          <p>HO! HO! HO! MIKOŁAJU, WSKAKUJ W SANIE!<br>
+            HO! HO! HO! NIECH SIĘ ZACZNIE ŚWIĘTOWANIE!<br>
+            Pod choinką paczek stos,<br>
+            wszyscy śpiewajmy na głos!</p>
+          <p>HO! HO! HO!<br>
+            RAZ, DWA, TRZY!<br>
+            MIKOŁAJU, TAŃCZ I TY!</p>
+        </div>
+        <div class="song-lyric-part">
+          <h3>Zwrotka 2</h3>
+          <p>Pod choinką paczek sto,<br>
+            kto je przyniósł? Wiadomo kto!<br>
+            Klocki, misie, książki, gry,<br>
+            dziś spełniają się nam sny!</p>
+          <p>Bombki skaczą, dzwonki grają,<br>
+            a dzieciaki czadu dają!<br>
+            Babcia kręci piruety,<br>
+            dziadek zgubił już skarpety!</p>
+        </div>
+        <div class="song-lyric-part is-chorus">
+          <h3>Refren</h3>
+          <p>HO! HO! HO! MIKOŁAJU, WSKAKUJ W SANIE!<br>
+            HO! HO! HO! NIECH SIĘ ZACZNIE ŚWIĘTOWANIE!<br>
+            Pod choinką paczek stos,<br>
+            wszyscy śpiewajmy na głos!</p>
+          <p>HO! HO! HO!<br>
+            RAZ, DWA, TRZY!<br>
+            MIKOŁAJU, TAŃCZ I TY!</p>
+          <p>Hej!</p>
+        </div>
+      </div>
+    </details>
 
     <article class="song-article" aria-label="Pomysły na wspólne śpiewanie">
       <section class="privacy-section" aria-labelledby="okazje-title">
@@ -58,10 +124,6 @@
           <li>Ustalcie, gdzie stanie grupa i skąd wszyscy będą widzieć osobę prowadzącą. Sprawdźcie głośność jeszcze przed spotkaniem.</li>
           <li>Połączcie śpiew z wybranymi gestami dopiero wtedy, gdy grupa czuje się swobodnie z piosenką. Zróbcie jedną próbę całości.</li>
         </ul>
-      </section>
-      <section class="privacy-section" aria-labelledby="karaoke-title">
-        <h2 id="karaoke-title">Śpiewanie z napisami karaoke</h2>
-        <p>Tekst do wspólnego śpiewania znajdziesz w napisach karaoke w filmie. Możesz powiększyć odtwarzacz do pełnego ekranu, by napisy były lepiej widoczne podczas próby. Film pozostaje też dostępny bezpośrednio na YouTube — skorzystaj z przycisku nad opisem, jeśli odtwarzacz na stronie nie działa.</p>
       </section>
       <aside class="privacy-section song-related" aria-labelledby="dalej-title">
         <h2 id="dalej-title">Jeszcze jedna świąteczna piosenka</h2>

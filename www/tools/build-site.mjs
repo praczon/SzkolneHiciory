@@ -21,7 +21,7 @@ export async function buildSite({ root = projectRoot, output = path.join(root, '
   await rm(resolvedOutput, { recursive: true, force: true });
   await mkdir(output, { recursive: true });
   // Only runtime files are deployed: no design archives, docs, tests or secrets.
-  for (const name of ['styles.css', 'app.js', 'contact.js', '_headers', 'assets', '404.html']) {
+  for (const name of ['styles.css', 'app.js', 'contact.js', 'lyrics.js', '_headers', 'assets', '404.html']) {
     await cp(path.join(root, name), path.join(output, name), { recursive: true });
   }
   let html = await readFile(path.join(root, 'index.html'), 'utf8');

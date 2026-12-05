@@ -62,3 +62,131 @@ dialog{width:min(740px,calc(100% - 32px));max-height:85dvh;overflow:auto;border:
 .song-related{margin-top:26px;padding:24px;border:0;border-radius:12px;background:#f2ecef}
 .song-related h2{font-size:25px}
 @media(max-width:760px){.song-page{padding-block:32px 42px}.song-hero h1{font-size:clamp(34px,9vw,44px);letter-spacing:-.8px;margin-bottom:16px}.song-summary{font-size:16px}.song-watch{margin-top:24px;border-radius:10px}.song-actions{margin-block:18px 30px}.song-related{padding:21px}.song-related h2{font-size:24px}}
+
+.song-lyrics-jump {
+  margin-block-start: 8px;
+}
+
+.song-lyrics {
+  --lyrics-padding: clamp(20px, 4vw, 36px);
+  max-width: 780px;
+  margin-block-end: 32px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.song-lyrics > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: clamp(16px, 3vw, 26px) var(--lyrics-padding);
+  border-radius: 14px;
+  color: var(--plum);
+  cursor: pointer;
+}
+
+.song-lyrics > summary::-webkit-details-marker {
+  display: none;
+}
+
+.song-lyrics > summary:focus-visible {
+  outline: 3px solid var(--plum);
+  outline-offset: 3px;
+}
+
+.song-lyrics > summary::after {
+  content: '';
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.song-lyrics[open] > summary::after {
+  transform: translateY(3px) rotate(225deg);
+}
+
+.song-lyrics summary h2 {
+  font-size: clamp(25px, 3vw, 32px);
+}
+
+.song-lyrics-body {
+  padding: 0 var(--lyrics-padding) var(--lyrics-padding);
+}
+
+.song-lyrics-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-block-end: 16px;
+}
+
+.song-copy-button {
+  min-height: 44px;
+  padding: 10px 15px;
+  background: var(--plum);
+  color: var(--cream);
+}
+
+.song-copy-button:hover {
+  background: #432c5d;
+}
+
+.song-copy-status {
+  color: var(--plum);
+  font-size: 14px;
+}
+
+.song-copy-status:not(:empty), .song-copy-fallback {
+  margin-block-end: 16px;
+}
+
+.song-copy-fallback {
+  display: grid;
+  gap: 8px;
+  color: var(--plum);
+  font-weight: 700;
+}
+
+.song-copy-fallback textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  resize: vertical;
+}
+
+.song-lyric-part + .song-lyric-part {
+  margin-block-start: 24px;
+}
+
+.song-lyric-part h3 {
+  margin-block-end: 8px;
+  font-size: 15px;
+}
+
+.song-lyric-part p {
+  overflow-wrap: anywhere;
+  font-size: clamp(17px, 2vw, 20px);
+  line-height: 1.65;
+}
+
+.song-lyric-part p + p {
+  margin-block-start: .65em;
+}
+
+.song-lyric-part.is-chorus {
+  padding-inline-start: 14px;
+  border-inline-start: 3px solid var(--peach);
+}

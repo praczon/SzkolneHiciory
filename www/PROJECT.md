@@ -12,7 +12,7 @@ Muzyczna iskra: śliwka #533A71, brzoskwinia #FFB38A, szałwia #A8C6B0, białe t
 
 Kod 91f40c9 wdrożony jako 5a46f0ed. Strona główna, /prywatnosc oraz /piosenki/zostaw-nam-po-prostu-czas i /piosenki/mikolaju-wskakuj-w-sanie działają na produkcji. Wszystkie cztery adresy w sitemapie, własne canonical, index/follow. Własny 404. www i główny pages.dev przekierowane 301 przez account Bulk Redirects, ze ścieżką i query.
 
-Dwa prawdziwe utwory qEiEVDyPcsI i ySdRRowFhBw z karaoke. Główna nadal odtwarza jednym kliknięciem w modalu. Linki „O piosence” prowadzą do podstron ze statycznym iframe i VideoObject; daty uploadDate zweryfikowane w oficjalnym HTML YouTube. Lokalne miniatury 480/768/1280, srcset/sizes; pierwsza eager/high. Nie dodano fikcyjnych tekstów, statystyk ani licencji.
+Dwa prawdziwe utwory qEiEVDyPcsI i ySdRRowFhBw z karaoke. Główna nadal odtwarza jednym kliknięciem w modalu. Linki „Tekst piosenki” otwierają rozwijany tekst na podstronach z nagraniem. Przycisk „Kopiuj tekst” kopiuje wersy i odstępy między strofami. Pełne teksty przepisano z finalnych „Napisy opcjonalne.srt” dla obu utworów z paczek YouTube - ready, z zachowaniem kolejności i powtórzeń. Daty uploadDate w VideoObject zweryfikowane w oficjalnym HTML YouTube. Lokalne miniatury 480/768/1280, srcset/sizes; pierwsza eager/high.
 
 Publiczny kontakt w /prywatnosc: kontakt@szkolnehiciory.pl. Email Routing Enabled, aktywna reguła aliasu do zweryfikowanej skrzynki szkolnehiciory@gmail.com, rekordy MX/SPF/DKIM aktywne. Alias nie jest osobną skrzynką. Nie konfigurowano aliasu wysyłania w Gmail. E2E odbioru bezpośrednio na alias nie sprawdzano.
 

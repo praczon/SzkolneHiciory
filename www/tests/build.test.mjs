@@ -7,7 +7,7 @@ import { buildSite, projectRoot } from '../tools/build-site.mjs';
 
 async function fixture() {
   const root = await mkdtemp(path.join(os.tmpdir(), 'szkolne-seo-test-'));
-  for (const name of ['index.html', 'prywatnosc.html', 'piosenki', '404.html', 'styles.css', 'app.js', 'contact.js', '_headers', 'assets']) {
+  for (const name of ['index.html', 'prywatnosc.html', 'piosenki', '404.html', 'styles.css', 'app.js', 'contact.js', 'lyrics.js', '_headers', 'assets']) {
     await cp(path.join(projectRoot, name), path.join(root, name), { recursive: true });
   }
   await writeFile(path.join(root, '.env'), 'PRIVATE_KEY=not-for-deployment');
@@ -30,6 +30,10 @@ test('preview build stays noindex, has static songs, and excludes source/secrets
     assert(song.includes('noindex, follow'));
     assert(!song.includes('rel="canonical"'));
     assert(song.includes('<iframe'));
+    assert(song.includes('<details class="song-lyrics" id="tekst">'));
+    assert(html.includes('href="/piosenki/zostaw-nam-po-prostu-czas#tekst"'));
+    assert(song.includes('<script src="/lyrics.js?v=1" defer>'));
+    assert((await readdir(output)).includes('lyrics.js'));
     assert(html.includes('href="https://www.youtube.com/watch?v=qEiEVDyPcsI"'));
     assert(html.includes('href="https://www.youtube.com/watch?v=ySdRRowFhBw"'));
     assert(!html.includes('mailto:')); assert(!html.includes('szkolnehiciory@gmail.com'));
