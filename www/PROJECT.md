@@ -2,7 +2,7 @@
 
 Repo: https://github.com/praczon/SzkolneHiciory.git. Główny checkout F:/CODEX/REPOS/SzkolneHiciory, strona w www/. Domena https://szkolnehiciory.pl. Hosting Cloudflare Pages szkolne-hiciory, ręczny deploy przez Wrangler z www/, output dist, funkcje z www/functions/.
 
-Splot prywatny: projekt „2. Strona WWW”, ID c660dff9-5479-4759-9961-8629928eb933, workspace private_8192b027-0da3-4f4d-b4c5-c0b8a1ee872c. Statusów nie aktualizowano automatycznie.
+Splot prywatny: projekt „2. Strona WWW”, ID c660dff9-5479-4759-9961-8629928eb933, workspace private_8192b027-0da3-4f4d-b4c5-c0b8a1ee872c. Statusy i checklisty odświeżono 6 grudnia 2026; PDF-y i krótkie materiały promocyjne są najbliższym zadaniem w projekcie 3.
 
 ## Zatwierdzony wygląd
 
@@ -23,5 +23,7 @@ Search Console: sc-domain:szkolnehiciory.pl, konto marki szkolnehiciory@gmail.co
 PageSpeed mobile po zmianach: 89 wydajność / 100 dostępność / 100 dobre praktyki / 100 SEO, LCP 3,6 s; poprzednio 86/96/100/100 i LCP 4,0 s. Brak danych CrUX. Raport i ograniczenia w SEO_REVIEW.md.
 
 ## Punkty wejścia i polecenia
+
+Teksty PDF: assets/lyrics/zostaw-nam-po-prostu-czas-tekst.pdf oraz mikolaju-wskakuj-w-sanie-tekst.pdf. Każdy ma jedną stronę A4, logo, pełne powtórzenia i QR do podstrony z nagraniem. Przyciski pobierania na obu podstronach, obok YouTube. Generator tools/build-lyrics-pdfs.py czyta te same .song-lyric-part co strona. Wymaga Python, reportlab i fonttools tylko przy regeneracji; normalny build publikuje zapisane PDF-y. Po zmianie tekstów zregenerować PDF-y i sprawdzić render/zgodność tekstu.
 
 README.md — uruchomienie; SEO_REVIEW.md — aktualny przegląd; DEPLOYMENT.md — konfiguracja i historia; verification.md — wcześniejsze dowody. npm test — 21 testów (SQLite i atrapy maili). npm run build — noindex preview; npm run build:production — produkcja. Build publikuje wyłącznie runtime, bez dokumentacji, sekretów i źródeł funkcji. Google przetwarza dane nowej właściwości.

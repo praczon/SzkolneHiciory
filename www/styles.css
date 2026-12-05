@@ -190,3 +190,7 @@ dialog{width:min(740px,calc(100% - 32px));max-height:85dvh;overflow:auto;border:
   padding-inline-start: 14px;
   border-inline-start: 3px solid var(--peach);
 }
+
+.song-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.song-download{background:#fff;color:var(--plum);border:1px solid var(--plum)}
+.song-download:hover{background:#f2ecef;color:var(--plum)}

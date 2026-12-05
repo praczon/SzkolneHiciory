@@ -33,6 +33,12 @@ test('preview build stays noindex, has static songs, and excludes source/secrets
     assert(song.includes('<details class="song-lyrics" id="tekst">'));
     assert(html.includes('href="/piosenki/zostaw-nam-po-prostu-czas#tekst"'));
     assert(song.includes('<script src="/lyrics.js?v=1" defer>'));
+    for (const slug of ['zostaw-nam-po-prostu-czas', 'mikolaju-wskakuj-w-sanie']) {
+      const page = await readFile(path.join(output, `piosenki/${slug}.html`), 'utf8');
+      assert(page.includes(`href="/assets/lyrics/${slug}-tekst.pdf" download`));
+      const pdf = await readFile(path.join(output, `assets/lyrics/${slug}-tekst.pdf`));
+      assert.equal(pdf.subarray(0, 5).toString(), '%PDF-');
+    }
     assert((await readdir(output)).includes('lyrics.js'));
     assert(html.includes('href="https://www.youtube.com/watch?v=qEiEVDyPcsI"'));
     assert(html.includes('href="https://www.youtube.com/watch?v=ySdRRowFhBw"'));
