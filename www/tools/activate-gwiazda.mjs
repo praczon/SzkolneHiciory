@@ -5,6 +5,7 @@ import path from 'node:path';
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 const slug = 'dla-kogo-swieci-ta-gwiazda';
 const pagePath = `piosenki/${slug}.html`;
+const lyricsPath = `teksty/${slug}.html`;
 const beginCard = '        <!-- gwiazda-release:start -->';
 const endCard = '        <!-- gwiazda-release:end -->';
 const publicationToken = kind => `__GWIAZDA_${kind}__`;
@@ -48,29 +49,36 @@ async function optionalRead(filename) {
 export async function planGwiazdaActivation({ root = projectRoot, youtubeUrl, uploadDate, now } = {}) {
   const data = validatePublicationData({ youtubeUrl, uploadDate, now });
   root = path.resolve(root);
-  const [draftPage, draftCard, index, build, headers, existingPage] = await Promise.all([
+  const [draftPage, draftLyrics, draftCard, index, build, headers, existingPage, existingLyrics] = await Promise.all([
     readFile(path.join(root, `drafts/${slug}.html`), 'utf8'),
+    readFile(path.join(root, `drafts/${slug}-tekst.html`), 'utf8'),
     readFile(path.join(root, `drafts/${slug}-card.html`), 'utf8'),
     readFile(path.join(root, 'index.html'), 'utf8'),
     readFile(path.join(root, 'tools/build-site.mjs'), 'utf8'),
     readFile(path.join(root, '_headers'), 'utf8'),
     optionalRead(path.join(root, pagePath)),
+    optionalRead(path.join(root, lyricsPath)),
   ]);
-  const replaceTokens = (draft, needsDate) => {
-    if (!draft.includes(publicationToken('YOUTUBE_ID')) || (needsDate && !draft.includes(publicationToken('UPLOAD_DATE')))) {
-      throw new Error('Szkic nie zawiera wymaganych pól publikacji.');
-    }
-    const result = normalize(draft)
-      .replaceAll(publicationToken('YOUTUBE_ID'), data.videoId)
-      .replaceAll(publicationToken('UPLOAD_DATE'), data.uploadDate);
-    if (/__GWIAZDA_[A-Z_]+__/.test(result)) throw new Error('W szkicu pozostały nierozpoznane pola publikacji.');
-    return result;
-  };
-  const completedPage = replaceTokens(draftPage, true);
-  const completedCard = `${beginCard}\n${replaceTokens(draftCard, false).trimEnd()}\n${endCard}`;
-  if (existingPage !== null && normalize(existingPage) !== completedPage) {
-    throw new Error(`Istniejąca ${pagePath} różni się od gotowego szkicu. Sprawdź różnice ręcznie przed aktywacją.`);
+  if (!draftPage.includes(publicationToken('YOUTUBE_ID')) || !draftPage.includes(publicationToken('UPLOAD_DATE'))) {
+    throw new Error('Szkic nagrania nie zawiera wymaganych pól publikacji.');
   }
+  const completedPage = normalize(draftPage)
+    .replaceAll(publicationToken('YOUTUBE_ID'), data.videoId)
+    .replaceAll(publicationToken('UPLOAD_DATE'), data.uploadDate);
+  const completedLyrics = normalize(draftLyrics);
+  const completedCard = `${beginCard}\n${normalize(draftCard).trimEnd()}\n${endCard}`;
+  if ([completedPage, completedLyrics, completedCard].some(draft => /__GWIAZDA_[A-Z_]+__/.test(draft))) {
+    throw new Error('W szkicu pozostały nierozpoznane pola publikacji.');
+  }
+  const songPages = [
+    { relative: pagePath, before: existingPage, completed: completedPage },
+    { relative: lyricsPath, before: existingLyrics, completed: completedLyrics },
+  ].map(({ relative, before, completed }) => {
+    if (before !== null && normalize(before) !== completed) {
+      throw new Error(`Istniejąca ${relative} różni się od gotowego szkicu. Sprawdź różnice ręcznie przed aktywacją.`);
+    }
+    return { relative, before, after: before ?? completed };
+  });
 
   // All required downloads and images must exist before any source file changes.
   const assetPaths = [`assets/lyrics/${slug}-tekst.pdf`, ...[480, 768, 1280].map(width => `assets/songs/${slug}-${width}.jpg`)];
@@ -106,7 +114,7 @@ export async function planGwiazdaActivation({ root = projectRoot, youtubeUrl, up
   const nextBuild = pages.includes(pagePath) ? build : build.replace(declarations[0][0], `const contentPages = [${declarations[0][1]}, '${pagePath}'];`);
 
   const pdfPath = `/assets/lyrics/${slug}-tekst.pdf`;
-  const headerBlock = `${pdfPath}\n  Content-Disposition: attachment; filename="${slug}-tekst.pdf"\n  Link: <https://szkolnehiciory.pl/piosenki/${slug}>; rel="canonical"\n  Cache-Control: public, max-age=0, must-revalidate`;
+  const headerBlock = `${pdfPath}\n  Content-Disposition: attachment; filename="${slug}-tekst.pdf"\n  Link: <https://szkolnehiciory.pl/teksty/${slug}>; rel="canonical"\n  Cache-Control: public, max-age=0, must-revalidate`;
   const headerText = normalize(headers);
   const blocks = headerText.split(/\n(?=\/)/).filter(block => block.split('\n')[0] === pdfPath);
   if (blocks.length && (blocks.length !== 1 || blocks[0].trimEnd() !== headerBlock)) throw new Error('Istniejące nagłówki PDF Gwiazdy wymagają ręcznego sprawdzenia.');
@@ -114,7 +122,7 @@ export async function planGwiazdaActivation({ root = projectRoot, youtubeUrl, up
   const nextHeaders = blocks.length ? headers : `${headerText.trimEnd()}\n\n${headerBlock}\n`.replaceAll('\n', eolOf(headers));
 
   const files = [
-    { relative: pagePath, before: existingPage, after: existingPage === null ? completedPage : existingPage },
+    ...songPages,
     { relative: 'index.html', before: index, after: nextIndex },
     { relative: 'tools/build-site.mjs', before: build, after: nextBuild },
     { relative: '_headers', before: headers, after: nextHeaders },

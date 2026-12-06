@@ -1,6 +1,6 @@
 # Szkolne Hiciory — WWW
 
-Prosta strona z czterema sekcjami: promocja kanału, dwie piosenki, O nas i Kontakt. Białe tło, lokalny Nunito i identyfikacja Muzyczna iskra. Domena potwierdzona przez użytkownika: https://szkolnehiciory.pl.
+Strona promuje kanał YouTube i udostępnia piosenki na szkolne chwile. Kontakt jest dostępny pod adresem /kontakt. Białe tło, lokalny Nunito i identyfikacja Muzyczna iskra. Domena potwierdzona przez użytkownika: https://szkolnehiciory.pl.
 
 ## Uruchomienie lokalne
 
@@ -12,7 +12,7 @@ npm run build
 npm run preview
 ```
 
-Podgląd: http://127.0.0.1:8765. Bez instalacji zależności. Podgląd nie wysyła maili i nie odczytuje sekretów. Plik index.html można otworzyć bezpośrednio, ale wtedy filmy otwierają się na YouTube, a formularz pozostaje nieaktywny.
+Podgląd: http://127.0.0.1:8765. Bez instalacji zależności. Podgląd nie wysyła maili i nie odczytuje sekretów. Podgląd przez serwer pozwala przechodzić między podstronami.
 
 ## Produkcja
 
@@ -24,12 +24,10 @@ Pliki do publikacji powstają w dist. Build wykorzystuje domenę z site.config.j
 
 ## Piosenki i odtwarzanie
 
-Źródłem katalogu są statyczne artykuły w index.html. Każda karta ma prawdziwy href do YouTube i metadane data-song/data-video/data-label. app.js odczytuje je z HTML. Miniatura, tytuł i podpis tworzą jeden link — klik lub Enter od razu uruchamia film w oknie. Zamknięcie zatrzymuje odtwarzanie i przywraca fokus. Bez JS i w file:// pozostaje odnośnik YouTube. Brak automatycznej synchronizacji repertuaru.
+Katalog piosenek jest zapisany w index.html. Kliknięcie okładki otwiera odtwarzacz YouTube z napisami karaoke na stronie /piosenki/<slug>. Link „Tekst piosenki” prowadzi do /teksty/<slug> z rozwijanym tekstem, kopiowaniem i PDF-em.
 
-- https://www.youtube.com/watch?v=qEiEVDyPcsI — Zostaw nam po prostu czas.
-- https://www.youtube.com/watch?v=ySdRRowFhBw — Mikołaju, wskakuj w sanie!
+Build publikuje stronę tekstu dla każdego utworu zarejestrowanego w tools/build-site.mjs. Generator PDF i widok tekstu korzystają z tych samych strof w teksty/.
 
-Miniatury są pobierane z YouTube. Odtwarzacz youtube-nocookie pojawia się dopiero po kliknięciu. Napisy karaoke są dostępne w obu filmach. Nie dodano niepotwierdzonych grup wieku, plików tekstowych i osobnych podkładów.
 
 ## Formularz
 

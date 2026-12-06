@@ -1,4 +1,4 @@
-"""Build printable A4 lyrics from the same HTML used on the song pages.
+"""Build printable A4 lyrics from the public lyrics pages.
 
 Run with Python + reportlab + fonttools. Source text and repeated choruses are preserved.
 The generated PDFs are checked in; the normal website build needs no Python.
@@ -94,9 +94,9 @@ def section_layout(section, width, body_style):
 
 def make_pdf(slug, title, size, leading, split_index=None):
     parser = LyricsParser()
-    source = ROOT / "piosenki" / f"{slug}.html"
+    source = ROOT / "teksty" / f"{slug}.html"
     if not source.exists():
-        source = ROOT / "drafts" / f"{slug}.html"
+        source = ROOT / "drafts" / f"{slug}-tekst.html"
     parser.feed(source.read_text(encoding="utf-8"))
     sections = parser.sections
     assert len(sections) in (4, 5, 6), f"Unexpected section count: {slug}"

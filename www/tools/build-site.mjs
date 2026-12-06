@@ -4,6 +4,10 @@ import path from 'node:path';
 
 export const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 const contentPages = ['kontakt.html', 'prywatnosc.html', 'piosenki/zostaw-nam-po-prostu-czas.html', 'piosenki/mikolaju-wskakuj-w-sanie.html', 'piosenki/dla-kogo-swieci-ta-gwiazda.html'];
+const publishedPages = [
+  ...contentPages,
+  ...contentPages.filter(name => name.startsWith('piosenki/')).map(name => name.replace('piosenki/', 'teksty/')),
+];
 const escape = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 export async function buildSite({ root = projectRoot, output = path.join(root, 'dist'), siteUrl = '' } = {}) {
@@ -21,7 +25,7 @@ export async function buildSite({ root = projectRoot, output = path.join(root, '
   await rm(resolvedOutput, { recursive: true, force: true });
   await mkdir(output, { recursive: true });
   // Only runtime files are deployed: no design archives, docs, tests or secrets.
-  for (const name of ['styles.css', 'app.js', 'contact.js', 'lyrics.js', '_headers', 'assets', '404.html']) {
+  for (const name of ['styles.css', 'app.js', 'song.js', 'contact.js', 'lyrics.js', '_headers', 'assets', '404.html']) {
     await cp(path.join(root, name), path.join(output, name), { recursive: true });
   }
   let html = await readFile(path.join(root, 'index.html'), 'utf8');
@@ -43,13 +47,13 @@ export async function buildSite({ root = projectRoot, output = path.join(root, '
       schema.logo = new URL('assets/logo.svg', base).href;
       return `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`;
     });
-    const urls = [url, ...contentPages.map(name => new URL(name.replace(/\.html$/, ''), base).href)];
+    const urls = [url, ...publishedPages.map(name => new URL(name.replace(/\.html$/, ''), base).href)];
     await writeFile(path.join(output, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(address => `<url><loc>${escape(address)}</loc></url>`).join('')}</urlset>\n`);
   }
   await writeFile(path.join(output, 'index.html'), html);
   await writeFile(path.join(output, 'robots.txt'), `User-agent: *\nAllow: /\n${base ? `Sitemap: ${new URL('sitemap.xml', base).href}\n` : '# Preview: indexing is disabled by the HTML robots meta tag.\n'}`);
   await writeFile(path.join(output, '_routes.json'), JSON.stringify({ version: 1, include: ['/api/contact'], exclude: [] }, null, 2));
-  for (const name of contentPages) {
+  for (const name of publishedPages) {
     let page = await readFile(path.join(root, name), 'utf8');
     page = page.replace(/<meta name="robots" content="[^"]*">/, `<meta name="robots" content="${base ? 'index, follow' : 'noindex, follow'}">`);
     if (base) {

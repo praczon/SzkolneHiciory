@@ -8,6 +8,10 @@ Splot prywatny: projekt „2. Strona WWW”, ID c660dff9-5479-4759-9961-8629928e
 
 Muzyczna iskra: śliwka #533A71, brzoskwinia #FFB38A, szałwia #A8C6B0, białe tło. Nunito lokalnie. Trzy sekcje głównej: powitanie promujące YouTube, piosenki i O nas. Formularz ma własną podstronę /kontakt dostępną z menu i stopki. Stare odnośniki /#kontakt otwierają nowy adres. Krótkie menu i stale widoczny YouTube. Na telefonie dekoracja ukryta. Bez wyszukiwarki, filtrów i kalendarza. Pakiet design/muzyczna-iskra-v1, poprzednie warianty archiwalne.
 
+## Nagrania i teksty
+
+Każda okładka prowadzi do odtwarzacza utworu pod adresem /piosenki/<slug>#odtworz. Osobna strona /teksty/<slug> zawiera rozwijane słowa, kopiowanie i PDF. Stare odnośniki /piosenki/<slug>#tekst przechodzą do strony z tekstem. Wszystkie przyciski YouTube korzystają ze wspólnej ikony z assets/icons.svg. Przyciski wsparcia mają filiżankę BuyCoffee.to.
+
 ## Stan 4 grudnia 2026
 
 Kod 91f40c9 wdrożony jako 5a46f0ed. Strona główna, /prywatnosc oraz /piosenki/zostaw-nam-po-prostu-czas i /piosenki/mikolaju-wskakuj-w-sanie działają na produkcji. Wszystkie cztery adresy w sitemapie, własne canonical, index/follow. Własny 404. www i główny pages.dev przekierowane 301 przez account Bulk Redirects, ze ścieżką i query.
@@ -38,6 +42,6 @@ Szkice w drafts i jednorazowy aktywator pozostały jako źródła, poza publikow
 
 ## Narzędzia
 
-Teksty PDF: assets/lyrics/ zawiera arkusze dla wszystkich trzech piosenek: zostaw-nam-po-prostu-czas, mikolaju-wskakuj-w-sanie i dla-kogo-swieci-ta-gwiazda. Każdy ma jedną stronę A4, logo, pełne powtórzenia i QR do podstrony z nagraniem. Przyciski pobierania na obu podstronach, obok YouTube. Generator tools/build-lyrics-pdfs.py czyta te same .song-lyric-part co strona. Wymaga Python, reportlab i fonttools tylko przy regeneracji; normalny build publikuje zapisane PDF-y. Po zmianie tekstów zregenerować PDF-y i sprawdzić render/zgodność tekstu.
+Teksty PDF: assets/lyrics/ zawiera arkusze dla wszystkich trzech piosenek: zostaw-nam-po-prostu-czas, mikolaju-wskakuj-w-sanie i dla-kogo-swieci-ta-gwiazda. Każdy ma jedną stronę A4, logo, pełne powtórzenia i QR do podstrony z nagraniem. Przyciski pobierania są na stronach tekstów. Generator tools/build-lyrics-pdfs.py czyta .song-lyric-part z katalogu teksty/. Wymaga Python, reportlab i fonttools tylko przy regeneracji; normalny build publikuje zapisane PDF-y. Po zmianie tekstów zregenerować PDF-y i sprawdzić render/zgodność tekstu.
 
 README.md — uruchomienie; SEO_REVIEW.md — aktualny przegląd; DEPLOYMENT.md — konfiguracja i historia; verification.md — wcześniejsze dowody. npm test — 25 testów (SQLite i atrapy maili). npm run build — noindex preview; npm run build:production — produkcja. Build publikuje wyłącznie runtime, bez dokumentacji, sekretów i źródeł funkcji. Google przetwarza dane nowej właściwości.

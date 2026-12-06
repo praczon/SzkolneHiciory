@@ -4,16 +4,6 @@ const copyStatus = lyrics.querySelector('[data-copy-status]');
 const copyFallback = lyrics.querySelector('[data-copy-fallback]');
 const copyField = copyFallback.querySelector('textarea');
 
-function openLinkedLyrics() {
-  if (location.hash === '#tekst') lyrics.open = true;
-}
-
-openLinkedLyrics();
-window.addEventListener('hashchange', openLinkedLyrics);
-document.querySelector('.song-lyrics-jump').addEventListener('click', () => {
-  lyrics.open = true;
-});
-
 copyButton.hidden = false;
 copyButton.addEventListener('click', async () => {
   const paragraphs = lyrics.querySelectorAll('.song-lyric-part p');

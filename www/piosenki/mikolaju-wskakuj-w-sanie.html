@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#533A71">
   <meta name="description" content="Mikołaju, wskakuj w sanie! — Folkowa piosenka dla dzieci na mikołajki. Przeczytaj pełny tekst i zaśpiewaj z nagraniem karaoke.">
   <meta name="robots" content="noindex, follow">
-  <title>Mikołaju, wskakuj w sanie! — tekst i karaoke | Szkolne Hiciory</title>
+  <title>Mikołaju, wskakuj w sanie! — nagranie karaoke | Szkolne Hiciory</title>
   <link rel="icon" href="/assets/favicon.svg?v=iskra1" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/nunito-variable.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=14">
-  <script src="/lyrics.js?v=1" defer></script>
+  <link rel="stylesheet" href="/styles.css?v=15">
+  <script src="/song.js?v=1" defer></script>
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pl_PL">
   <meta property="og:site_name" content="Szkolne Hiciory">
@@ -40,78 +40,14 @@
       <p class="eyebrow">MIKOŁAJKI · FOLK · 2:18</p>
       <h1>Mikołaju, wskakuj w sanie!</h1>
       <p class="song-summary">Folkowa piosenka dla dzieci na spotkanie z Mikołajem. Zaśpiewajcie ją w szkole, przedszkolu lub w domu, korzystając z napisów karaoke w filmie.</p>
-      <a class="song-detail-link song-lyrics-jump" href="#tekst">Przejdź do tekstu</a>
+      <a class="song-detail-link song-lyrics-jump" id="tekst" href="/teksty/mikolaju-wskakuj-w-sanie"><svg class="action-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg?v=2#teksty"/></svg>Tekst piosenki</a>
     </header>
 
-    <div class="song-watch" id="nagranie">
-      <iframe width="1280" height="720" src="https://www.youtube-nocookie.com/embed/ySdRRowFhBw?playsinline=1&amp;rel=0" title="Mikołaju, wskakuj w sanie! — piosenka z napisami karaoke" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <div class="song-watch" id="odtworz">
+      <iframe id="nagranie" loading="lazy" width="1280" height="720" src="https://www.youtube-nocookie.com/embed/ySdRRowFhBw?playsinline=1&amp;rel=0" title="Mikołaju, wskakuj w sanie! — piosenka z napisami karaoke" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
     </div>
     <p class="song-video-note">Film odtwarza YouTube. <a href="/prywatnosc#youtube">Informacje o odtwarzaczu i prywatności</a>.</p>
-    <div class="song-actions"><a class="button primary" href="https://www.youtube.com/watch?v=ySdRRowFhBw" target="_blank" rel="noopener noreferrer">Otwórz film na YouTube<span class="sr-only"> — nowa karta</span></a><a class="button song-download" href="/assets/lyrics/mikolaju-wskakuj-w-sanie-tekst.pdf" download>Pobierz tekst PDF<span class="sr-only"> — 1 strona A4</span></a></div>
-
-    <details class="song-lyrics" id="tekst">
-      <summary><h2>Tekst piosenki</h2></summary>
-      <div class="song-lyrics-body">
-        <div class="song-lyrics-tools">
-          <button type="button" class="button song-copy-button" data-copy-lyrics hidden>Kopiuj tekst</button>
-          <a class="song-detail-link" href="#nagranie">Wróć do nagrania</a>
-        </div>
-        <p class="song-copy-status" role="status" data-copy-status></p>
-        <label class="song-copy-fallback" data-copy-fallback hidden>
-          Tekst do skopiowania
-          <textarea rows="6" readonly></textarea>
-        </label>
-        <div class="song-lyric-part">
-          <h3>Wstęp</h3>
-          <p>RAZ! DWA!<br>
-            RAZ, DWA, TRZY, CZTERY!<br>
-            MIKOŁAJ I RENIFERY!</p>
-        </div>
-        <div class="song-lyric-part">
-          <h3>Zwrotka 1</h3>
-          <p>Na podwórku biały puch,<br>
-            a na niebie wielki ruch!<br>
-            Rudolf daje czadu dziś,<br>
-            aż się budzi polarny miś!</p>
-          <p>Elfy pakują wielki wór,<br>
-            sanie już sięgają chmur!<br>
-            Mikołaj poprawia pas,<br>
-            na prezenty nadszedł czas!</p>
-        </div>
-        <div class="song-lyric-part is-chorus">
-          <h3>Refren</h3>
-          <p>HO! HO! HO! MIKOŁAJU, WSKAKUJ W SANIE!<br>
-            HO! HO! HO! NIECH SIĘ ZACZNIE ŚWIĘTOWANIE!<br>
-            Pod choinką paczek stos,<br>
-            wszyscy śpiewajmy na głos!</p>
-          <p>HO! HO! HO!<br>
-            RAZ, DWA, TRZY!<br>
-            MIKOŁAJU, TAŃCZ I TY!</p>
-        </div>
-        <div class="song-lyric-part">
-          <h3>Zwrotka 2</h3>
-          <p>Pod choinką paczek sto,<br>
-            kto je przyniósł? Wiadomo kto!<br>
-            Klocki, misie, książki, gry,<br>
-            dziś spełniają się nam sny!</p>
-          <p>Bombki skaczą, dzwonki grają,<br>
-            a dzieciaki czadu dają!<br>
-            Babcia kręci piruety,<br>
-            dziadek zgubił już skarpety!</p>
-        </div>
-        <div class="song-lyric-part is-chorus">
-          <h3>Refren</h3>
-          <p>HO! HO! HO! MIKOŁAJU, WSKAKUJ W SANIE!<br>
-            HO! HO! HO! NIECH SIĘ ZACZNIE ŚWIĘTOWANIE!<br>
-            Pod choinką paczek stos,<br>
-            wszyscy śpiewajmy na głos!</p>
-          <p>HO! HO! HO!<br>
-            RAZ, DWA, TRZY!<br>
-            MIKOŁAJU, TAŃCZ I TY!</p>
-          <p>Hej!</p>
-        </div>
-      </div>
-    </details>
+    <div class="song-actions"><a class="button primary" href="https://www.youtube.com/watch?v=ySdRRowFhBw" target="_blank" rel="noopener noreferrer"><svg class="youtube-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg?v=2#youtube"/></svg>Otwórz film na YouTube<span class="sr-only"> — nowa karta</span></a></div>
 
     <article class="song-article" aria-label="Pomysły na wspólne śpiewanie">
       <section class="privacy-section" aria-labelledby="okazje-title">
@@ -137,7 +73,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <a class="brand" href="/"><img src="/assets/logo.svg?v=iskra1" width="420" height="150" alt="Szkolne Hiciory — strona główna"></a>
-      <div class="footer-links"><a href="https://www.youtube.com/@szkolnehiciory" target="_blank" rel="noopener noreferrer">YouTube<span class="sr-only"> — nowa karta</span></a><a href="/kontakt">Kontakt</a><a href="/prywatnosc">Prywatność</a><a class="support-link" href="https://buycoffee.to/szkolne-hiciory" target="_blank" rel="noopener noreferrer">Postaw nam kawę<span class="sr-only"> w BuyCoffee.to — nowa karta</span></a></div>
+      <div class="footer-links"><a href="https://www.youtube.com/@szkolnehiciory" target="_blank" rel="noopener noreferrer"><svg class="youtube-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg?v=2#youtube"/></svg>YouTube<span class="sr-only"> — nowa karta</span></a><a href="/kontakt">Kontakt</a><a href="/prywatnosc">Prywatność</a><a class="support-link" href="https://buycoffee.to/szkolne-hiciory" target="_blank" rel="noopener noreferrer"><img class="support-cup" src="/assets/buycoffee-icon.png" width="18" height="18" alt="">Postaw nam kawę<span class="sr-only"> w BuyCoffee.to — nowa karta</span></a></div>
     </div>
     <div class="wrap footer-bottom"><span>Szkolne Hiciory</span><span>Piosenki dla dzieci do szkoły i przedszkola</span></div>
   </footer>

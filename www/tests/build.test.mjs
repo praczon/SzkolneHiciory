@@ -5,9 +5,11 @@ import path from 'node:path';
 import os from 'node:os';
 import { buildSite, projectRoot } from '../tools/build-site.mjs';
 
+const songSlugs = ['zostaw-nam-po-prostu-czas', 'mikolaju-wskakuj-w-sanie', 'dla-kogo-swieci-ta-gwiazda'];
+
 async function fixture() {
   const root = await mkdtemp(path.join(os.tmpdir(), 'szkolne-seo-test-'));
-  for (const name of ['index.html', 'kontakt.html', 'prywatnosc.html', 'piosenki', '404.html', 'styles.css', 'app.js', 'contact.js', 'lyrics.js', '_headers', 'assets']) {
+  for (const name of ['index.html', 'kontakt.html', 'prywatnosc.html', 'piosenki', 'teksty', '404.html', 'styles.css', 'app.js', 'song.js', 'contact.js', 'lyrics.js', '_headers', 'assets']) {
     await cp(path.join(projectRoot, name), path.join(root, name), { recursive: true });
   }
   await writeFile(path.join(root, '.env'), 'PRIVATE_KEY=not-for-deployment');
@@ -34,22 +36,35 @@ test('preview build stays noindex, has static songs, and excludes source/secrets
     const privacy = await readFile(path.join(output, 'prywatnosc.html'), 'utf8');
     assert(privacy.includes('noindex, follow'));
     assert(!privacy.includes('rel="canonical"'));
-    const song = await readFile(path.join(output, 'piosenki/zostaw-nam-po-prostu-czas.html'), 'utf8');
-    assert(song.includes('noindex, follow'));
-    assert(!song.includes('rel="canonical"'));
-    assert(song.includes('<iframe'));
-    assert(song.includes('<details class="song-lyrics" id="tekst">'));
-    assert(html.includes('href="/piosenki/zostaw-nam-po-prostu-czas#tekst"'));
-    assert(song.includes('<script src="/lyrics.js?v=1" defer>'));
-    for (const slug of ['zostaw-nam-po-prostu-czas', 'mikolaju-wskakuj-w-sanie']) {
-      const page = await readFile(path.join(output, `piosenki/${slug}.html`), 'utf8');
-      assert(page.includes(`href="/assets/lyrics/${slug}-tekst.pdf" download`));
+    assert(!html.includes('<dialog'));
+    assert.equal(html.match(/class="support-cup"/g)?.length, 3);
+    for (const slug of songSlugs) {
+      assert(html.includes(`href="/piosenki/${slug}#odtworz"`));
+      assert(html.includes(`href="/teksty/${slug}"`));
+      const song = await readFile(path.join(output, `piosenki/${slug}.html`), 'utf8');
+      assert(song.includes('noindex, follow'));
+      assert(!song.includes('rel="canonical"'));
+      assert(song.includes('<div class="song-watch" id="odtworz">'));
+      assert(song.includes('<iframe'));
+      assert(song.includes(`href="/teksty/${slug}"`));
+      assert(!song.includes('data-copy-lyrics'));
+      assert(song.includes('<script src="/song.js?v=1" defer>'));
+      assert.equal(song.match(/class="support-cup"/g)?.length, 2);
+
+      const lyrics = await readFile(path.join(output, `teksty/${slug}.html`), 'utf8');
+      assert(lyrics.includes('noindex, follow'));
+      assert(!lyrics.includes('rel="canonical"'));
+      assert(!lyrics.includes('<iframe'));
+      assert(lyrics.includes('<details class="song-lyrics" id="tekst" open>'));
+      assert(lyrics.includes('data-copy-lyrics'));
+      assert(lyrics.includes('<script src="/lyrics.js?v=2" defer>'));
+      assert(lyrics.includes(`href="/assets/lyrics/${slug}-tekst.pdf" download`));
+      assert.equal(lyrics.match(/class="support-cup"/g)?.length, 2);
+      assert.doesNotMatch(lyrics, /<h[123](?! class="lyric-heading"><svg )/);
       const pdf = await readFile(path.join(output, `assets/lyrics/${slug}-tekst.pdf`));
       assert.equal(pdf.subarray(0, 5).toString(), '%PDF-');
     }
     assert((await readdir(output)).includes('lyrics.js'));
-    assert(html.includes('href="https://www.youtube.com/watch?v=qEiEVDyPcsI"'));
-    assert(html.includes('href="https://www.youtube.com/watch?v=ySdRRowFhBw"'));
     assert(!html.includes('mailto:')); assert(!html.includes('szkolnehiciory@gmail.com'));
     const names = await readdir(output);
     for (const privateName of ['.env', 'README.md', 'design', 'tests', 'functions', 'tools']) assert(!names.includes(privateName));
@@ -75,11 +90,14 @@ test('real HTTPS origin produces coherent canonical, OG, schema and sitemap; pre
     assert(contact.includes('rel="canonical" href="https://school.test/kontakt"'));
     assert((await readFile(path.join(output, 'sitemap.xml'), 'utf8')).includes('<loc>https://school.test/kontakt</loc>'));
     assert((await readFile(path.join(output, 'sitemap.xml'), 'utf8')).includes('<loc>https://school.test/prywatnosc</loc>'));
-    for (const slug of ['zostaw-nam-po-prostu-czas', 'mikolaju-wskakuj-w-sanie']) {
-      const song = await readFile(path.join(output, `piosenki/${slug}.html`), 'utf8');
-      assert(song.includes(`rel="canonical" href="https://school.test/piosenki/${slug}"`));
-      assert(song.includes('content="index, follow"'));
-      assert((await readFile(path.join(output, 'sitemap.xml'), 'utf8')).includes(`<loc>https://school.test/piosenki/${slug}</loc>`));
+    const sitemap = await readFile(path.join(output, 'sitemap.xml'), 'utf8');
+    for (const slug of songSlugs) {
+      for (const directory of ['piosenki', 'teksty']) {
+        const page = await readFile(path.join(output, `${directory}/${slug}.html`), 'utf8');
+        assert(page.includes(`rel="canonical" href="https://school.test/${directory}/${slug}"`));
+        assert(page.includes('content="index, follow"'));
+        assert(sitemap.includes(`<loc>https://school.test/${directory}/${slug}</loc>`));
+      }
     }
     assert((await readFile(path.join(output, '404.html'), 'utf8')).includes('noindex, follow'));
     assert(!(await readFile(path.join(output, 'sitemap.xml'), 'utf8')).includes('404'));
