@@ -43,7 +43,24 @@ dialog{width:min(740px,calc(100% - 32px));max-height:85dvh;overflow:auto;border:
 .privacy-contact{margin-block:20px;padding:20px 24px;border-left:4px solid var(--peach);background:#f2ecef;border-radius:0 10px 10px 0}
 .privacy-resources{border-top:1px solid #dcd0df;padding-top:22px;margin-top:22px;font-size:14px;line-height:1.7;color:var(--muted)}
 .privacy-resources ul{display:flex;flex-wrap:wrap;gap:10px 24px;list-style:none;padding:0;margin:12px 0 0}
-.site-footer .footer-links{flex-wrap:wrap}
+.site-footer .footer-links {
+  flex-wrap: wrap;
+  row-gap: 12px;
+}
+
+.footer-links .support-link {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid #c8b8ce;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.footer-links .support-link:hover {
+  background: var(--cream);
+}
 @media(max-width:760px){.privacy-header{display:flex;gap:16px}.privacy-header .brand{width:145px}.privacy-return{font-size:13px;text-align:right}.privacy-page{padding-block:32px 42px}.privacy-summary{font-size:17px}.privacy-nav{gap:8px;margin-block:24px 30px}.privacy-nav a{font-size:13px;padding:9px 12px}.privacy-section{padding-block:23px}.privacy-section h2{font-size:24px}.privacy-contact{padding:18px}.footer-inner{flex-wrap:wrap}.privacy-resources{gap:10px 18px}}
 
 /* Watch pages keep the film prominent and the supporting text easy to read. */
