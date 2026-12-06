@@ -111,3 +111,10 @@ PageSpeed mobile po zmianach: 89 wydajność, 100 dostępność, 100 dobre prakt
 Kod 8036fb8 wdrożony jako https://db075fc3.szkolne-hiciory.pages.dev/ na istniejącej domenie. Dodano dwa bezpłatne PDF-y w assets/lyrics i przyciski pobierania na podstronach obu utworów. Każdy plik ma 1 stronę A4, logo, pełne powtórzenia refrenów i QR do piosenki. Generator tools/build-lyrics-pdfs.py korzysta z tych samych tekstów HTML co strona. Zachowano rozwijanie i kopiowanie tekstu z ef03839.
 
 Weryfikacja: 21 testów poprawnych, produkcyjny build, dokładna zgodność tekstów z finalnymi SRT, polskie znaki i render każdej strony. Przyciski sprawdzono w przeglądarce. Na domenie oba PDF-y zwracają HTTP 200, application/pdf, Content-Disposition attachment i nagłówek Link z canonical do właściwej podstrony. Sumy SHA-256 opublikowanych plików zgadzają się ze źródłowymi; oba linki są w opublikowanym HTML. Splot: odhaczono PDF-y, sekcje tekstów i pobierania; klipy promocyjne, kalendarz i osobne podkłady pozostają otwarte.
+
+
+## Trzecia piosenka — 7 grudnia 2026
+
+Kod e70a8a0, Cloudflare Pages https://bdbc0c86.szkolne-hiciory.pages.dev/. Dodano /piosenki/dla-kogo-swieci-ta-gwiazda, kartę na głównej, PDF A4 i trzy lokalne miniatury. Wdrożenie zawiera też równoległą zmianę kontaktu i przycisku BuyCoffee.to z a32c8a2.
+
+YouTube cdr2WnxWaKg: oficjalny uploadDate/publishDate 2026-12-06T15:12:11-08:00 (7 grudnia 00:12:11 Europe/Warsaw), publiczny i playableInEmbed=true. Film odtwarza się w osadzeniu na domenie. Karta głównej otwiera właściwy modal; zamknięcie usuwa iframe. Na produkcji HTTP200, canonical, index/follow, VideoObject z rzeczywistą datą, PDF application/pdf attachment i zgodny SHA256. Mapa6URL, kontakt200 i API available=true. 25 testów i produkcyjny build poprawne. Nie publikowano postów w SM.
