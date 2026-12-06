@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 export const projectRoot = fileURLToPath(new URL('../', import.meta.url));
-const contentPages = ['prywatnosc.html', 'piosenki/zostaw-nam-po-prostu-czas.html', 'piosenki/mikolaju-wskakuj-w-sanie.html', 'piosenki/dla-kogo-swieci-ta-gwiazda.html'];
+const contentPages = ['kontakt.html', 'prywatnosc.html', 'piosenki/zostaw-nam-po-prostu-czas.html', 'piosenki/mikolaju-wskakuj-w-sanie.html', 'piosenki/dla-kogo-swieci-ta-gwiazda.html'];
 const escape = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 export async function buildSite({ root = projectRoot, output = path.join(root, 'dist'), siteUrl = '' } = {}) {

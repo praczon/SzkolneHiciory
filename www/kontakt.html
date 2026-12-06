@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#533A71">
+  <meta name="description" content="Napisz do Szkolnych Hiciorów z pytaniem, pomysłem na piosenkę lub propozycją współpracy.">
+  <meta name="robots" content="noindex, follow">
+  <title>Kontakt — Szkolne Hiciory</title>
+  <link rel="icon" href="/assets/favicon.svg?v=iskra1" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/nunito-variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v=14">
+  <script src="/contact.js?v=3" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Przejdź do treści</a>
+  <header class="header-shell">
+    <div class="site-header privacy-header wrap">
+      <a class="brand" href="/" aria-label="Szkolne Hiciory — strona główna"><img src="/assets/logo.svg?v=iskra1" width="420" height="150" alt="Szkolne Hiciory"></a>
+      <a class="privacy-return" href="/#piosenki">Wróć do piosenek</a>
+    </div>
+  </header>
+  <main id="main" class="contact-page wrap">
+    <h1>Kontakt</h1>
+    <p class="contact-intro">Masz pytanie, pomysł na piosenkę lub propozycję współpracy? Napisz do nas.</p>
+    <form id="contact-form" class="contact-form" action="/api/contact" method="post" aria-describedby="contact-status contact-note">
+      <label for="contact-email">Twój e-mail<input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="254"></label>
+      <div class="contact-field">
+        <label for="contact-subject">Temat</label>
+        <select id="contact-subject" name="subject" required>
+          <option value="">Wybierz temat</option>
+          <option>Pomysł na piosenkę</option>
+          <option>Współpraca</option>
+          <option>Pytanie</option>
+        </select>
+      </div>
+      <label for="contact-message">Wiadomość<textarea id="contact-message" name="message" rows="5" required minlength="20" maxlength="5000" placeholder="Napisz, w czym możemy pomóc…"></textarea></label>
+      <div class="contact-trap" aria-hidden="true"><label>Strona internetowa<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <p class="contact-note" id="contact-note">Twój e-mail, temat i treść wiadomości wykorzystamy do korespondencji. Administratorzy: Piotr Raczoń i Anna Jurkiewicz-Raczoń. <a id="contact-privacy" href="/prywatnosc">Prywatność i informacje o danych</a>.</p>
+      <div id="contact-challenge"></div>
+      <button class="button primary" id="contact-submit" type="submit" disabled>Wyślij wiadomość</button>
+      <p id="contact-status" class="contact-status" role="status" aria-live="polite">Do wysyłania wiadomości włącz JavaScript.</p>
+    </form>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="/"><img src="/assets/logo.svg?v=iskra1" width="420" height="150" alt="Szkolne Hiciory — strona główna"></a>
+      <div class="footer-links"><a href="/">Strona główna</a><a href="/prywatnosc">Prywatność</a></div>
+    </div>
+  </footer>
+</body>
+</html>

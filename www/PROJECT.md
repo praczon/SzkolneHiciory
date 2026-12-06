@@ -6,7 +6,7 @@ Splot prywatny: projekt „2. Strona WWW”, ID c660dff9-5479-4759-9961-8629928e
 
 ## Zatwierdzony wygląd
 
-Muzyczna iskra: śliwka #533A71, brzoskwinia #FFB38A, szałwia #A8C6B0, białe tło. Nunito lokalnie. Cztery sekcje głównej: powitanie promujące YouTube, dwie piosenki, O nas, Kontakt. Krótkie menu i stale widoczny YouTube. Na telefonie dekoracja ukryta. Bez wyszukiwarki, filtrów i kalendarza. Pakiet design/muzyczna-iskra-v1, poprzednie warianty archiwalne.
+Muzyczna iskra: śliwka #533A71, brzoskwinia #FFB38A, szałwia #A8C6B0, białe tło. Nunito lokalnie. Trzy sekcje głównej: powitanie promujące YouTube, piosenki i O nas. Formularz ma własną podstronę /kontakt dostępną z menu i stopki. Stare odnośniki /#kontakt otwierają nowy adres. Krótkie menu i stale widoczny YouTube. Na telefonie dekoracja ukryta. Bez wyszukiwarki, filtrów i kalendarza. Pakiet design/muzyczna-iskra-v1, poprzednie warianty archiwalne.
 
 ## Stan 4 grudnia 2026
 
@@ -16,7 +16,7 @@ Dwa prawdziwe utwory qEiEVDyPcsI i ySdRRowFhBw z karaoke. Główna nadal odtwarz
 
 Publiczny kontakt w /prywatnosc: kontakt@szkolnehiciory.pl. Email Routing Enabled, aktywna reguła aliasu do zweryfikowanej skrzynki szkolnehiciory@gmail.com, rekordy MX/SPF/DKIM aktywne. Alias nie jest osobną skrzynką. Nie konfigurowano aliasu wysyłania w Gmail. E2E odbioru bezpośrednio na alias nie sprawdzano.
 
-Formularz: prywatny Worker szkolne-hiciory-contact, binding CONTACT_SERVICE w Pages, Cloudflare Email Sending, Turnstile i D1 UE. Bez Resend. Sekrety tylko w Cloudflare. Pola e-mail, temat, wiadomość, bez imienia. CONTACT_PRIVACY_URL ustawiony. Użytkownik potwierdził rzeczywiste dostarczenie wiadomości z formularza do Gmaila 4 grudnia 2026. Prywatność: Piotr Raczoń i Anna Jurkiewicz-Raczoń, korespondencja bez marketingu, ręczne usuwanie do 12 miesięcy po zamknięciu sprawy. Wsparcie przez BuyCoffee.to. „Wesprzyj” w nagłówkach głównej i podstron utworów oraz „Postaw nam kawę” w sekcji O nas i stopkach otwierają https://buycoffee.to/szkolne-hiciory. Wpłaty odbywają się na profilu. Opis w /prywatnosc#wsparcie.
+Formularz: prywatny Worker szkolne-hiciory-contact, binding CONTACT_SERVICE w Pages, Cloudflare Email Sending, Turnstile i D1 UE. Bez Resend. Sekrety tylko w Cloudflare. Pola e-mail, temat, wiadomość, bez imienia. CONTACT_PRIVACY_URL ustawiony. Użytkownik potwierdził rzeczywiste dostarczenie wiadomości z formularza do Gmaila 4 grudnia 2026. Prywatność: Piotr Raczoń i Anna Jurkiewicz-Raczoń, korespondencja bez marketingu, ręczne usuwanie do 12 miesięcy po zamknięciu sprawy. Wsparcie przez BuyCoffee.to. „Wesprzyj” z filiżanką BuyCoffee.to w nagłówkach głównej i podstron utworów oraz „Postaw nam kawę” w sekcji O nas i stopkach otwierają https://buycoffee.to/szkolne-hiciory. Wpłaty odbywają się na profilu. Opis w /prywatnosc#wsparcie.
 
 Search Console: sc-domain:szkolnehiciory.pl, konto marki szkolnehiciory@gmail.com, własność zweryfikowana przez rekord TXT (nie usuwać google-site-verification w DNS). Mapa przesłana pomyślnie, prośba o indeksowanie głównej przyjęta. Inspekcja: wykryta, obecnie niezindeksowana. Nie potwierdzono jeszcze zakończonego indeksowania ani wyników rozszerzonych.
 

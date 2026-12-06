@@ -24,7 +24,7 @@ async function fixture(t) {
     assert(path.basename(root).startsWith('szkolne-gwiazda-test-'));
     await rm(root, { recursive: true, force: true });
   });
-  for (const relative of ['index.html', 'prywatnosc.html', 'piosenki', '404.html', 'styles.css', 'app.js', 'contact.js', 'lyrics.js', '_headers', 'assets', 'drafts', 'tools']) {
+  for (const relative of ['index.html', 'kontakt.html', 'prywatnosc.html', 'piosenki', '404.html', 'styles.css', 'app.js', 'contact.js', 'lyrics.js', '_headers', 'assets', 'drafts', 'tools']) {
     await cp(path.join(projectRoot, relative), path.join(root, relative), { recursive: true });
   }
   // Keep the activation fixture unpublished even after the real release is live.
