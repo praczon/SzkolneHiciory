@@ -211,3 +211,91 @@ dialog{width:min(740px,calc(100% - 32px));max-height:85dvh;overflow:auto;border:
 .song-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
 .song-download{background:#fff;color:var(--plum);border:1px solid var(--plum)}
 .song-download:hover{background:#f2ecef;color:var(--plum)}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-actions .header-cta {
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+.header-support, .about-support {
+  border: 1px solid #c8b8ce;
+  background: var(--cream);
+  color: var(--plum);
+}
+
+.about-support {
+  margin-block-start: 18px;
+}
+
+.header-support:hover, .about-support:hover {
+  background: #f2e9f1;
+}
+
+@media (max-width: 760px) {
+  .home-header {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    column-gap: 8px;
+  }
+
+  .home-header .brand {
+    width: min(100%, 145px);
+  }
+
+  .home-header .header-actions {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .header-actions {
+    gap: 6px;
+  }
+
+  .header-actions .header-cta {
+    gap: 6px;
+    padding-inline: 8px;
+    font-size: 13px;
+  }
+
+  .song-header .brand {
+    flex: 0 1 145px;
+    min-width: 80px;
+  }
+
+  .song-header .header-actions {
+    flex: none;
+  }
+
+  .song-header .privacy-return {
+    display: flex;
+    align-items: center;
+    max-width: 90px;
+    min-height: 44px;
+    text-align: center;
+    line-height: 1.2;
+  }
+}
+
+@media (max-width: 380px) {
+  .home-header.wrap {
+    width: calc(100% - 24px);
+  }
+
+  .header-actions .header-youtube {
+    width: 44px;
+    justify-content: center;
+  }
+
+  .header-youtube-label {
+    display: none;
+  }
+
+  .song-header .privacy-return {
+    max-width: 82px;
+  }
+}
