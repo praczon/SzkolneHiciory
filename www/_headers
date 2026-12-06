@@ -20,3 +20,8 @@
   Content-Disposition: attachment; filename="mikolaju-wskakuj-w-sanie-tekst.pdf"
   Link: <https://szkolnehiciory.pl/piosenki/mikolaju-wskakuj-w-sanie>; rel="canonical"
   Cache-Control: public, max-age=0, must-revalidate
+
+/assets/lyrics/dla-kogo-swieci-ta-gwiazda-tekst.pdf
+  Content-Disposition: attachment; filename="dla-kogo-swieci-ta-gwiazda-tekst.pdf"
+  Link: <https://szkolnehiciory.pl/piosenki/dla-kogo-swieci-ta-gwiazda>; rel="canonical"
+  Cache-Control: public, max-age=0, must-revalidate

@@ -4,7 +4,7 @@ import { mkdtemp, cp, readFile, readdir, writeFile, rm } from 'node:fs/promises'
 import path from 'node:path';
 import os from 'node:os';
 import { pathToFileURL } from 'node:url';
-import { buildSite, projectRoot } from '../tools/build-site.mjs';
+import { projectRoot } from '../tools/build-site.mjs';
 import { activateGwiazda, validatePublicationData } from '../tools/activate-gwiazda.mjs';
 
 const slug = 'dla-kogo-swieci-ta-gwiazda';
@@ -27,6 +27,14 @@ async function fixture(t) {
   for (const relative of ['index.html', 'prywatnosc.html', 'piosenki', '404.html', 'styles.css', 'app.js', 'contact.js', 'lyrics.js', '_headers', 'assets', 'drafts', 'tools']) {
     await cp(path.join(projectRoot, relative), path.join(root, relative), { recursive: true });
   }
+  // Keep the activation fixture unpublished even after the real release is live.
+  await rm(path.join(root, `piosenki/${slug}.html`), { force: true });
+  const indexPath = path.join(root, 'index.html');
+  await writeFile(indexPath, (await readFile(indexPath, 'utf8')).replace(/\s*<!-- gwiazda-release:start -->[\s\S]*?<!-- gwiazda-release:end -->/, ''));
+  const buildPath = path.join(root, 'tools/build-site.mjs');
+  await writeFile(buildPath, (await readFile(buildPath, 'utf8')).replace(`, 'piosenki/${slug}.html'`, ''));
+  const headersPath = path.join(root, '_headers');
+  await writeFile(headersPath, (await readFile(headersPath, 'utf8')).replace(/\n\/assets\/lyrics\/dla-kogo-swieci-ta-gwiazda-tekst\.pdf\r?\n[\s\S]*?(?=\r?\n\/|$)/, '\n'));
   // Asset content is checked separately during publication preparation. These tiny
   // fixture-only files exercise the activator's presence/format preflight.
   await writeFile(path.join(root, `assets/lyrics/${slug}-tekst.pdf`), '%PDF-1.7\nfixture-only\n');
@@ -43,7 +51,8 @@ test('inactive draft has the full six-part lyrics and stays outside production o
   assert(draft.includes('"duration":"PT3M13.2S"'));
   assert(draft.includes('<details class="song-lyrics" id="tekst">'));
   assert(draft.includes('data-copy-lyrics'));
-  await buildSite({ root, siteUrl: 'https://school.test' });
+  const fixtureBuild = await import(pathToFileURL(path.join(root, 'tools/build-site.mjs')).href);
+  await fixtureBuild.buildSite({ root, siteUrl: 'https://school.test' });
   const dist = path.join(root, 'dist');
   assert(!(await readdir(dist)).includes('drafts'));
   assert(!(await readdir(path.join(dist, 'piosenki'))).includes(`${slug}.html`));
