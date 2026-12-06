@@ -62,7 +62,7 @@ test('inactive drafts separate the video and six-part lyrics and stay outside pr
   assert.match(details, /\bclass="song-lyrics"/);
   assert.match(details, /\sopen(?:[=>\s])/);
   assert(lyricsDraft.includes('data-copy-lyrics'));
-  assert(lyricsDraft.includes(`href="/assets/lyrics/${slug}-tekst.pdf" download`));
+  assert(lyricsDraft.includes(`href="/assets/lyrics/${slug}-tekst.pdf?v=2" download`));
   assert.doesNotMatch(lyricsDraft, /__GWIAZDA_/);
   assert(cardDraft.includes(`href="/piosenki/${slug}#odtworz"`));
   assert(cardDraft.includes(`href="/teksty/${slug}"`));
@@ -141,7 +141,7 @@ test('dry-run is reviewable and activation builds both pages without duplicate c
   assert(page.includes('"uploadDate":"2026-11-29T14:51:42-08:00"'));
   assert(page.includes('https://www.youtube-nocookie.com/embed/qEiEVDyPcsI?playsinline=1'));
   assert(page.includes(`href="/teksty/${slug}"`));
-  assert(lyrics.includes(`href="/assets/lyrics/${slug}-tekst.pdf" download`));
+  assert(lyrics.includes(`href="/assets/lyrics/${slug}-tekst.pdf?v=2" download`));
   assert.equal(index.split(`data-song="${slug}"`).length - 1, 1);
   const contentPages = build.match(/^const contentPages = .*$/m)?.[0] ?? '';
   assert.equal(contentPages.split(`'${songPage}'`).length - 1, 1);

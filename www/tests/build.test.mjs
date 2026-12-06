@@ -58,7 +58,7 @@ test('preview build stays noindex, has static songs, and excludes source/secrets
       assert(lyrics.includes('<details class="song-lyrics" id="tekst" open>'));
       assert(lyrics.includes('data-copy-lyrics'));
       assert(lyrics.includes('<script src="/lyrics.js?v=2" defer>'));
-      assert(lyrics.includes(`href="/assets/lyrics/${slug}-tekst.pdf" download`));
+      assert(lyrics.includes(`href="/assets/lyrics/${slug}-tekst.pdf?v=2" download`));
       assert.equal(lyrics.match(/class="support-cup"/g)?.length, 2);
       assert.doesNotMatch(lyrics, /<h[123](?! class="lyric-heading"><svg )/);
       const pdf = await readFile(path.join(output, `assets/lyrics/${slug}-tekst.pdf`));
