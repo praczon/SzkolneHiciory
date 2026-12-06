@@ -9,9 +9,8 @@
   <title>Szkolne Hiciory — piosenki dla dzieci do szkoły i przedszkola</title>
   <link rel="icon" href="assets/favicon.svg?v=iskra1" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/nunito-variable.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=13">
-  <script src="app.js?v=8" defer></script>
-  <script src="contact.js?v=2" defer></script>
+  <link rel="stylesheet" href="styles.css?v=14">
+  <script src="app.js?v=9" defer></script>
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pl_PL">
   <meta property="og:site_name" content="Szkolne Hiciory">
@@ -26,10 +25,10 @@
     <div class="site-header home-header wrap">
       <a class="brand" href="#" aria-label="Szkolne Hiciory — strona główna"><img src="assets/logo.svg?v=iskra1" width="420" height="150" alt="Szkolne Hiciory"></a>
       <button class="menu-toggle" hidden aria-label="Menu" type="button" aria-expanded="false" aria-controls="navigation"><span>Menu</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-      <nav id="navigation" aria-label="Nawigacja główna"><a href="#piosenki">Piosenki</a><a href="#o-projekcie">O nas</a><a href="#kontakt">Kontakt</a></nav>
+      <nav id="navigation" aria-label="Nawigacja główna"><a href="#piosenki">Piosenki</a><a href="#o-projekcie">O nas</a><a href="/kontakt">Kontakt</a></nav>
       <div class="header-actions">
         <a class="header-cta header-youtube" href="https://www.youtube.com/@szkolnehiciory" target="_blank" rel="noopener noreferrer" aria-label="YouTube — nowa karta"><svg class="youtube-icon" aria-hidden="true"><use href="#icon-youtube"/></svg><span class="header-youtube-label">YouTube</span></a>
-        <a class="header-cta header-support" href="https://buycoffee.to/szkolne-hiciory" target="_blank" rel="noopener noreferrer">Wesprzyj<span class="sr-only"> nas na BuyCoffee.to — nowa karta</span></a>
+        <a class="header-cta header-support" href="https://buycoffee.to/szkolne-hiciory" target="_blank" rel="noopener noreferrer"><img class="support-cup" src="/assets/buycoffee-icon.png" width="18" height="18" alt="">Wesprzyj<span class="sr-only"> nas na BuyCoffee.to — nowa karta</span></a>
       </div>
     </div>
   </header>
@@ -67,18 +66,8 @@
       </div>
       <img src="assets/mark.svg?v=iskra1" width="160" height="160" alt="" loading="lazy">
     </section>
-    <section id="kontakt" class="contact-section wrap" aria-labelledby="contact-title"><div class="contact-card"><div class="contact-copy"><p class="eyebrow">KONTAKT I WSPÓŁPRACA</p><h2 id="contact-title">Masz pomysł na szkolny hicior?</h2><p>Pytanie, pomysł na piosenkę albo propozycja współpracy? Napisz do nas przez formularz.</p></div>
-    <form id="contact-form" class="contact-form" action="/api/contact" method="post" aria-describedby="contact-status contact-note">
-      <label for="contact-email">Twój e-mail<input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="254"></label>
-      <div class="contact-field"><label for="contact-subject">Temat</label><select id="contact-subject" name="subject" required><option value="">Wybierz temat</option>Pomysł na piosenkę</option><option>Współpraca</option><option>Pytanie</option></select></div>
-      <label for="contact-message">Wiadomość<textarea id="contact-message" name="message" rows="5" required minlength="20" maxlength="5000" placeholder="Napisz, w czym możemy pomóc…"></textarea></label>
-      <div class="contact-trap" aria-hidden="true"><label>Strona internetowa<input name="website" tabindex="-1" autocomplete="off"></label></div>
-      <p class="contact-note" id="contact-note">Twój e-mail, temat i treść wiadomości wykorzystamy do korespondencji. Administratorzy: Piotr Raczoń i Anna Jurkiewicz-Raczoń. <a id="contact-privacy" href="/prywatnosc">Prywatność i informacje o danych</a>.</p>
-      <div id="contact-challenge"></div><button class="button primary" id="contact-submit" type="submit" disabled>Wyślij wiadomość</button>
-      <p id="contact-status" class="contact-status" role="status" aria-live="polite">Do wysyłania wiadomości włącz JavaScript.</p>
-    </form></div></section>
   </main>
-  <footer class="site-footer" id="wsparcie"><div class="wrap footer-inner"><a class="brand" href="#"><img src="assets/logo.svg?v=iskra1" width="420" height="150" alt="Szkolne Hiciory — wróć na początek"></a><div class="footer-links"><a href="https://www.youtube.com/@szkolnehiciory" target="_blank" rel="noopener noreferrer"><svg class="youtube-icon" aria-hidden="true"><use href="#icon-youtube"/></svg>YouTube<span class="sr-only"> — nowa karta</span></a><a href="#kontakt">Kontakt</a><a href="/prywatnosc">Prywatność</a><a class="support-link" href="https://buycoffee.to/szkolne-hiciory" target="_blank" rel="noopener noreferrer">Postaw nam kawę<span class="sr-only"> w BuyCoffee.to — nowa karta</span></a></div></div><div class="wrap footer-bottom"><span>Szkolne Hiciory</span><span>Piosenki dla dzieci do szkoły i przedszkola</span></div></footer>
+  <footer class="site-footer" id="wsparcie"><div class="wrap footer-inner"><a class="brand" href="#"><img src="assets/logo.svg?v=iskra1" width="420" height="150" alt="Szkolne Hiciory — wróć na początek"></a><div class="footer-links"><a href="https://www.youtube.com/@szkolnehiciory" target="_blank" rel="noopener noreferrer"><svg class="youtube-icon" aria-hidden="true"><use href="#icon-youtube"/></svg>YouTube<span class="sr-only"> — nowa karta</span></a><a href="/kontakt">Kontakt</a><a href="/prywatnosc">Prywatność</a><a class="support-link" href="https://buycoffee.to/szkolne-hiciory" target="_blank" rel="noopener noreferrer">Postaw nam kawę<span class="sr-only"> w BuyCoffee.to — nowa karta</span></a></div></div><div class="wrap footer-bottom"><span>Szkolne Hiciory</span><span>Piosenki dla dzieci do szkoły i przedszkola</span></div></footer>
   <dialog id="song-dialog" aria-labelledby="dialog-title"><button class="dialog-close" type="button" aria-label="Zamknij podgląd">×</button><div id="dialog-content"></div></dialog>
 </body>
 </html>

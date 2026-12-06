@@ -7,7 +7,7 @@ import { buildSite, projectRoot } from '../tools/build-site.mjs';
 
 async function fixture() {
   const root = await mkdtemp(path.join(os.tmpdir(), 'szkolne-seo-test-'));
-  for (const name of ['index.html', 'prywatnosc.html', 'piosenki', '404.html', 'styles.css', 'app.js', 'contact.js', 'lyrics.js', '_headers', 'assets']) {
+  for (const name of ['index.html', 'kontakt.html', 'prywatnosc.html', 'piosenki', '404.html', 'styles.css', 'app.js', 'contact.js', 'lyrics.js', '_headers', 'assets']) {
     await cp(path.join(projectRoot, name), path.join(root, name), { recursive: true });
   }
   await writeFile(path.join(root, '.env'), 'PRIVATE_KEY=not-for-deployment');
@@ -23,6 +23,14 @@ test('preview build stays noindex, has static songs, and excludes source/secrets
     const html = await readFile(path.join(output, 'index.html'), 'utf8');
     assert(html.includes('noindex, follow'));
     assert(!html.includes('rel="canonical"'));
+    assert(html.includes('href="/kontakt">Kontakt</a>'));
+    assert(!html.includes('id="contact-form"'));
+    assert(!html.includes('contact.js'));
+    const contact = await readFile(path.join(output, 'kontakt.html'), 'utf8');
+    assert(contact.includes('noindex, follow'));
+    assert(!contact.includes('rel="canonical"'));
+    assert(contact.includes('action="/api/contact"'));
+    assert(contact.includes('src="/contact.js?'));
     const privacy = await readFile(path.join(output, 'prywatnosc.html'), 'utf8');
     assert(privacy.includes('noindex, follow'));
     assert(!privacy.includes('rel="canonical"'));
@@ -63,6 +71,9 @@ test('real HTTPS origin produces coherent canonical, OG, schema and sitemap; pre
     const privacy = await readFile(path.join(output, 'prywatnosc.html'), 'utf8');
     assert(privacy.includes('content="index, follow"'));
     assert(privacy.includes('rel="canonical" href="https://school.test/prywatnosc"'));
+    const contact = await readFile(path.join(output, 'kontakt.html'), 'utf8');
+    assert(contact.includes('rel="canonical" href="https://school.test/kontakt"'));
+    assert((await readFile(path.join(output, 'sitemap.xml'), 'utf8')).includes('<loc>https://school.test/kontakt</loc>'));
     assert((await readFile(path.join(output, 'sitemap.xml'), 'utf8')).includes('<loc>https://school.test/prywatnosc</loc>'));
     for (const slug of ['zostaw-nam-po-prostu-czas', 'mikolaju-wskakuj-w-sanie']) {
       const song = await readFile(path.join(output, `piosenki/${slug}.html`), 'utf8');

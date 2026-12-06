@@ -61,9 +61,10 @@ async function initializeContact() {
     script.onerror = () => { configured = false; updateButton(); setStatus('Nie udało się załadować zabezpieczenia formularza. Odśwież stronę i spróbuj ponownie.', true); };
     script.onload = () => {
       if (!window.turnstile) return script.onerror();
+      const challengeWidth = document.querySelector('#contact-challenge').clientWidth;
       configured = true;
       widgetId = window.turnstile.render('#contact-challenge', {
-        sitekey: config.siteKey, action: 'contact', theme: 'light', size: 'flexible',
+        sitekey: config.siteKey, action: 'contact', theme: 'light', size: challengeWidth < 300 ? 'compact' : 'flexible',
         callback: value => { token = value; updateButton(); if (!sending) setStatus('Formularz jest gotowy. Napisz do nas.'); },
         'expired-callback': () => { token = ''; updateButton(); setStatus('Potwierdź ponownie zabezpieczenie antyspamowe.'); },
         'error-callback': () => { token = ''; updateButton(); setStatus('Nie udało się potwierdzić zabezpieczenia. Spróbuj ponownie.', true); },

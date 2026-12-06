@@ -1,6 +1,14 @@
 'use strict';
 
 document.documentElement.classList.add('js');
+
+// Keep links to the old home-page contact section working.
+function followLegacyContactLink() {
+  if (location.hash === '#kontakt') location.replace('/kontakt');
+}
+followLegacyContactLink();
+window.addEventListener('hashchange', followLegacyContactLink);
+
 const dialog = document.querySelector('#song-dialog');
 const content = document.querySelector('#dialog-content');
 let lastTrigger;
