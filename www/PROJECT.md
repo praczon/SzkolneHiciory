@@ -26,7 +26,17 @@ PageSpeed mobile po zmianach: 89 wydajność / 100 dostępność / 100 dobre pra
 
 Kod 8036fb8 opublikowany jako Cloudflare Pages db075fc3. Na obu podstronach działa „Pobierz tekst PDF”. Potwierdzono HTTP 200, application/pdf, Content-Disposition attachment i zgodność SHA-256 z plikami źródłowymi. Każdy PDF ma 1 stronę A4, kompletny tekst zgodny z finalnymi SRT, poprawne polskie znaki i sprawdzony render. 21 testów i produkcyjny build poprawne. Zachowano rozwijany tekst i kopiowanie dodane w ef03839.
 
-## Punkty wejścia i polecenia
+## Przygotowana premiera: Dla kogo świeci ta gwiazda?
+
+Paczka YouTube znajduje się w C:/Users/pracz/Documents/ChatGPT/AniaSchool/YouTube - ready/Dla kogo świeci ta gwiazda. Film z Gwiazda-v2: 193,2 s, 1920 × 1080, 30 fps, H.264 + AAC stereo 48 kHz. W paczce oryginalna miniatura, 36 napisów SRT, tytuł, opis, tagi, zapowiedź, czysty tekst, PDF A4 i instrukcja pierwszego niepublicznego uploadu. Kopie MP4/PNG/SRT sprawdzone SHA-256; pełny decode filmu bez błędów, napisy zgodne z timing.ts i TEKST.txt. PDF: komplet 36 wersów, polskie znaki i każda strona sprawdzone.
+
+WWW jest przygotowane w drafts/dla-kogo-swieci-ta-gwiazda.html i odpowiadającej karcie. Trzy miniatury JPG i PDF są w assets. Szkic zawiera pełny tekst z kopiowaniem, pobieranie PDF, opis historii, pomysły do szkolnego spotkania i link BuyCoffee.to. Zmienna YOUTUBE_ID i data występują wyłącznie w wyłączonych z publikacji szkicach. Produkcyjny build nadal zawiera dwie opublikowane piosenki; nowej strony ani lokalnego filmu nie wdrażano.
+
+Po otrzymaniu prawdziwego adresu YouTube i zweryfikowaniu rzeczywistej daty przesłania uruchomić z www/: node tools/activate-gwiazda.mjs --youtube-url "ADRES_FILMU" --upload-date "DATA_ISO" --dry-run. Po przejrzeniu planu powtórzyć bez --dry-run, uruchomić npm test i produkcyjny build, sprawdzić finalny embed, scalić i wdrożyć. Aktywator dodaje tylko stronę, kartę, rejestrację w sitemapie i nagłówki PDF; nie wykonuje wdrożenia. Nie zastępować pól losowym ID, datą przygotowania pakietu ani filmem z innej piosenki.
+
+Weryfikacja przed uploadem: 25 testów poprawnych, produkcyjny build, lokalny podgląd strony z prawdziwym plikiem MP4, rozwijanie 6 części tekstu, brak przewijania w poziomie. Bez sprawdzenia odtwarzacza YouTube przed otrzymaniem linku. Regeneracja tylko nowego PDF: python tools/build-lyrics-pdfs.py --song dla-kogo-swieci-ta-gwiazda.
+
+## Narzędzia
 
 Teksty PDF: assets/lyrics/zostaw-nam-po-prostu-czas-tekst.pdf oraz mikolaju-wskakuj-w-sanie-tekst.pdf. Każdy ma jedną stronę A4, logo, pełne powtórzenia i QR do podstrony z nagraniem. Przyciski pobierania na obu podstronach, obok YouTube. Generator tools/build-lyrics-pdfs.py czyta te same .song-lyric-part co strona. Wymaga Python, reportlab i fonttools tylko przy regeneracji; normalny build publikuje zapisane PDF-y. Po zmianie tekstów zregenerować PDF-y i sprawdzić render/zgodność tekstu.
 

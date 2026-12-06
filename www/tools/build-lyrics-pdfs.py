@@ -9,6 +9,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import json
 import re
+import argparse
 
 from reportlab.graphics import renderPDF
 from reportlab.graphics.barcode.qr import QrCodeWidget
@@ -33,6 +34,7 @@ LINE = colors.HexColor("#DED7E3")
 SONGS = [
     ("zostaw-nam-po-prostu-czas", "Zostaw nam po prostu czas", 14.3, 20.2),
     ("mikolaju-wskakuj-w-sanie", "Mikołaju, wskakuj w sanie!", 13, 18.2),
+    ("dla-kogo-swieci-ta-gwiazda", "Dla kogo świeci ta gwiazda?", 12.5, 17.5, 3),
 ]
 
 
@@ -90,12 +92,15 @@ def section_layout(section, width, body_style):
     return parts, 24 + sum(height for _, height in parts) + max(0, len(parts) - 1) * 9
 
 
-def make_pdf(slug, title, size, leading):
+def make_pdf(slug, title, size, leading, split_index=None):
     parser = LyricsParser()
-    parser.feed((ROOT / "piosenki" / f"{slug}.html").read_text(encoding="utf-8"))
+    source = ROOT / "piosenki" / f"{slug}.html"
+    if not source.exists():
+        source = ROOT / "drafts" / f"{slug}.html"
+    parser.feed(source.read_text(encoding="utf-8"))
     sections = parser.sections
-    assert len(sections) in (4, 5), f"Unexpected section count: {slug}"
-    split = next(i for i, section in enumerate(sections) if section["heading"] == "Zwrotka 2")
+    assert len(sections) in (4, 5, 6), f"Unexpected section count: {slug}"
+    split = split_index if split_index is not None else next(i for i, section in enumerate(sections) if section["heading"] == "Zwrotka 2")
     columns = [sections[:split], sections[split:]]
     width, height = A4
     margin, gutter = 44, 32
@@ -169,6 +174,9 @@ def make_pdf(slug, title, size, leading):
 
 
 if __name__ == "__main__":
+    arguments = argparse.ArgumentParser(description=__doc__)
+    arguments.add_argument("--song", choices=[song[0] for song in SONGS], help="Regenerate one song only")
+    selected = arguments.parse_args().song
     OUTPUT.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix="szkolne-pdf-fonts-") as temporary:
         for name, weight in [("Nunito", 500), ("NunitoBold", 800)]:
@@ -178,4 +186,5 @@ if __name__ == "__main__":
             font.save(target)
             pdfmetrics.registerFont(TTFont(name, str(target)))
         for song in SONGS:
-            print(json.dumps(make_pdf(*song), ensure_ascii=False))
+            if selected is None or song[0] == selected:
+                print(json.dumps(make_pdf(*song), ensure_ascii=False))
