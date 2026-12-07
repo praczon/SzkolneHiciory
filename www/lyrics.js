@@ -1,4 +1,4 @@
-const lyrics = document.querySelector('details.song-lyrics');
+const lyrics = document.querySelector('.song-lyrics');
 const copyButton = lyrics.querySelector('[data-copy-lyrics]');
 const copyStatus = lyrics.querySelector('[data-copy-status]');
 const copyFallback = lyrics.querySelector('[data-copy-fallback]');

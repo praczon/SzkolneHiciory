@@ -24,9 +24,9 @@ Pliki do publikacji powstają w dist. Build wykorzystuje domenę z site.config.j
 
 ## Piosenki i odtwarzanie
 
-Katalog piosenek jest zapisany w index.html. Kliknięcie okładki otwiera odtwarzacz YouTube z napisami karaoke na stronie /piosenki/<slug>. Link „Tekst piosenki” prowadzi do /teksty/<slug> z rozwijanym tekstem, kopiowaniem i PDF-em.
+Katalog piosenek jest zapisany w index.html. Okładka oraz link „Posłuchaj” otwierają odtwarzacz na stronie /piosenki/<slug>. Link „Tekst” otwiera zakładkę na tej samej stronie. Odtwarzacz działa podczas przełączania zakładek „Opis” i „Tekst”. Zakładka „Tekst” zawiera kopiowanie i PDF.
 
-Build publikuje stronę tekstu dla każdego utworu zarejestrowanego w tools/build-site.mjs. Generator PDF i widok tekstu korzystają z tych samych strof w teksty/.
+Generator PDF i strony piosenek korzystają z tych samych strof w piosenki/. Build dodaje przekierowania ze starszych adresów /teksty/<slug> do /piosenki/<slug>#tekst.
 
 
 ## Formularz

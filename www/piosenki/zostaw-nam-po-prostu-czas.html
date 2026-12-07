@@ -6,11 +6,12 @@
   <meta name="theme-color" content="#533A71">
   <meta name="description" content="Zostaw nam po prostu czas — Świąteczna piosenka dla dzieci o wspólnym czasie. Przeczytaj pełny tekst i zaśpiewaj z nagraniem karaoke.">
   <meta name="robots" content="noindex, follow">
-  <title>Zostaw nam po prostu czas — nagranie karaoke | Szkolne Hiciory</title>
+  <title>Zostaw nam po prostu czas — nagranie karaoke i tekst | Szkolne Hiciory</title>
   <link rel="icon" href="/assets/favicon.svg?v=iskra1" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/nunito-variable.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=15">
-  <script src="/song.js?v=1" defer></script>
+  <link rel="stylesheet" href="/styles.css?v=16">
+  <script src="/song.js?v=2" defer></script>
+  <script src="/lyrics.js?v=3" defer></script>
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pl_PL">
   <meta property="og:site_name" content="Szkolne Hiciory">
@@ -31,7 +32,7 @@
       <a class="brand" href="/" aria-label="Szkolne Hiciory — strona główna"><img src="/assets/logo.svg?v=iskra1" width="420" height="150" alt="Szkolne Hiciory"></a>
       <div class="header-actions">
         <a class="privacy-return" href="/#piosenki">Wszystkie piosenki</a>
-        <a class="header-cta header-support" href="https://buycoffee.to/szkolne-hiciory" target="_blank" rel="noopener noreferrer"><img class="support-cup" src="/assets/buycoffee-icon.png" width="18" height="18" alt="">Wesprzyj<span class="sr-only"> nas na BuyCoffee.to — nowa karta</span></a>
+        <a class="header-cta header-support" href="https://buycoffee.to/szkolne-hiciory" target="_blank" rel="noopener noreferrer"><img class="support-cup" src="/assets/buycoffee-icon.png" width="18" height="18" alt=""><span class="support-label">Wesprzyj nas</span><span class="sr-only"> na BuyCoffee.to — nowa karta</span></a>
       </div>
     </div>
   </header>
@@ -39,8 +40,6 @@
     <header class="song-hero">
       <p class="eyebrow">ŚWIĄTECZNE SPOTKANIE · 2:02</p>
       <h1>Zostaw nam po prostu czas</h1>
-      <p class="song-summary">Świąteczna piosenka dla dzieci do wspólnego śpiewania w szkole, przedszkolu i w domu. W filmie znajdziesz napisy karaoke.</p>
-      <a class="song-detail-link song-lyrics-jump" id="tekst" href="/teksty/zostaw-nam-po-prostu-czas"><svg class="action-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg?v=2#teksty"/></svg>Tekst piosenki</a>
     </header>
 
     <div class="song-watch" id="odtworz">
@@ -49,26 +48,84 @@
     <p class="song-video-note">Film odtwarza YouTube. <a href="/prywatnosc#youtube">Informacje o odtwarzaczu i prywatności</a>.</p>
     <div class="song-actions"><a class="button primary" href="https://www.youtube.com/watch?v=qEiEVDyPcsI" target="_blank" rel="noopener noreferrer"><svg class="youtube-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg?v=2#youtube"/></svg>Otwórz film na YouTube<span class="sr-only"> — nowa karta</span></a></div>
 
-    <article class="song-article" aria-label="Pomysły na wspólne śpiewanie">
-      <section class="privacy-section" aria-labelledby="okazje-title">
-        <h2 id="okazje-title">Na świąteczne spotkanie i wspólną chwilę</h2>
-        <p>Planujecie grudniowe spotkanie klasy lub grupy? Możecie zacząć przygotowania od wspólnego wysłuchania piosenki, a potem zdecydować, w którym momencie spotkania chcecie ją zaśpiewać. Nagranie trwa 2 minuty i 2 sekundy, więc łatwo uwzględnić je w planie próby.</p>
-        <p>W domu piosenka może być pretekstem do muzycznej przerwy w świątecznych przygotowaniach. Usiądźcie razem, posłuchajcie, a przy kolejnym odtworzeniu dołączcie do śpiewania. Nie musicie od razu zapamiętać całego tekstu — możecie korzystać z napisów w filmie.</p>
-      </section>
-      <section class="privacy-section" aria-labelledby="proba-title">
-        <h2 id="proba-title">Jak przygotować wspólne śpiewanie?</h2>
-        <ul>
-          <li>Najpierw posłuchajcie całej piosenki. Sprawdźcie, czy każde dziecko dobrze słyszy nagranie i widzi ekran.</li>
-          <li>Przy kolejnym odtworzeniu śledźcie napisy karaoke. Zatrzymujcie film tam, gdzie grupa potrzebuje powtórki.</li>
-          <li>Ustalcie wspólny sygnał rozpoczęcia. Na próbę możecie też wybrać proste gesty, które wymyślicie razem.</li>
-          <li>Na zakończenie zaśpiewajcie piosenkę od początku do końca i porozmawiajcie o tym, co pomogło Wam śpiewać razem.</li>
-        </ul>
-      </section>
-      <aside class="privacy-section song-related" aria-labelledby="dalej-title">
-        <h2 id="dalej-title">Szukasz piosenki na mikołajki?</h2>
-        <p>Posłuchaj również <a href="/piosenki/mikolaju-wskakuj-w-sanie">„Mikołaju, wskakuj w sanie!”</a> — folkowej piosenki na spotkanie z Mikołajem, także z napisami karaoke.</p>
-      </aside>
-    </article>
+    <nav class="song-tabs" aria-label="Informacje o piosence">
+      <a class="song-tab" id="tab-opis" href="#opis"><svg class="action-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg?v=2#wideo"/></svg>Opis</a>
+      <a class="song-tab" id="tab-tekst" href="#tekst"><svg class="action-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg?v=2#teksty"/></svg>Tekst</a>
+    </nav>
+    <section class="song-description-panel" id="opis" aria-labelledby="tab-opis">
+      <p class="song-summary">Świąteczna piosenka dla dzieci do wspólnego śpiewania w szkole, przedszkolu i w domu. W filmie znajdziesz napisy karaoke.</p>
+      <article class="song-article" aria-label="Pomysły na wspólne śpiewanie">
+        <section class="privacy-section" aria-labelledby="okazje-title">
+          <h2 id="okazje-title">Na świąteczne spotkanie i wspólną chwilę</h2>
+          <p>Planujecie grudniowe spotkanie klasy lub grupy? Możecie zacząć przygotowania od wspólnego wysłuchania piosenki, a potem zdecydować, w którym momencie spotkania chcecie ją zaśpiewać. Nagranie trwa 2 minuty i 2 sekundy, więc łatwo uwzględnić je w planie próby.</p>
+          <p>W domu piosenka może być pretekstem do muzycznej przerwy w świątecznych przygotowaniach. Usiądźcie razem, posłuchajcie, a przy kolejnym odtworzeniu dołączcie do śpiewania. Nie musicie od razu zapamiętać całego tekstu — możecie korzystać z napisów w filmie.</p>
+        </section>
+        <section class="privacy-section" aria-labelledby="proba-title">
+          <h2 id="proba-title">Jak przygotować wspólne śpiewanie?</h2>
+          <ul>
+            <li>Najpierw posłuchajcie całej piosenki. Sprawdźcie, czy każde dziecko dobrze słyszy nagranie i widzi ekran.</li>
+            <li>Przy kolejnym odtworzeniu śledźcie napisy karaoke. Zatrzymujcie film tam, gdzie grupa potrzebuje powtórki.</li>
+            <li>Ustalcie wspólny sygnał rozpoczęcia. Na próbę możecie też wybrać proste gesty, które wymyślicie razem.</li>
+            <li>Na zakończenie zaśpiewajcie piosenkę od początku do końca i porozmawiajcie o tym, co pomogło Wam śpiewać razem.</li>
+          </ul>
+        </section>
+        <aside class="privacy-section song-related" aria-labelledby="dalej-title">
+          <h2 id="dalej-title">Szukasz piosenki na mikołajki?</h2>
+          <p>Posłuchaj również <a href="/piosenki/mikolaju-wskakuj-w-sanie">„Mikołaju, wskakuj w sanie!”</a> — folkowej piosenki na spotkanie z Mikołajem, także z napisami karaoke.</p>
+        </aside>
+      </article>
+    </section>
+    <section class="song-lyrics" id="tekst" aria-labelledby="tab-tekst">
+      <h2 class="lyric-heading"><svg class="lyric-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg?v=2#teksty"/></svg><span>Słowa piosenki</span></h2>
+      <div class="song-lyrics-body">
+        <div class="song-lyrics-tools">
+          <button type="button" class="button song-copy-button" data-copy-lyrics hidden>Kopiuj tekst</button>
+          <a class="button song-download" href="/assets/lyrics/zostaw-nam-po-prostu-czas-tekst.pdf?v=3" download><svg class="action-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg?v=2#pobieranie"/></svg>Pobierz tekst PDF<span class="sr-only"> — 1 strona A4</span></a>
+        </div>
+        <p class="song-copy-status" role="status" data-copy-status></p>
+        <label class="song-copy-fallback" data-copy-fallback hidden>
+          Tekst do skopiowania
+          <textarea rows="6" readonly></textarea>
+        </label>
+        <div class="song-lyric-part">
+          <h3 class="lyric-heading"><svg class="lyric-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg?v=2#piosenki"/></svg><span>Zwrotka 1</span></h3>
+          <p>Już koperta jest gotowa,<br>
+            już na kartce pierwsze słowa.<br>
+            Skreślam klocki, gry i misie,<br>
+            coś innego marzy mi się.</p>
+        </div>
+        <div class="song-lyric-part is-chorus">
+          <h3 class="lyric-heading"><svg class="lyric-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg?v=2#karaoke"/></svg><span>Refren</span></h3>
+          <p>To mój list bez listy prezentów,<br>
+            tylko jedną prośbę mam:<br>
+            niech się dzisiaj nikt nie spieszy,<br>
+            niech nikt nie zostaje sam!</p>
+          <p>Niech nie dzwonią telefony,<br>
+            niech nikt nie pogania nas.<br>
+            Mikołaju, pod choinką<br>
+            ZOSTAW NAM PO PROSTU CZAS!</p>
+        </div>
+        <div class="song-lyric-part">
+          <h3 class="lyric-heading"><svg class="lyric-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg?v=2#piosenki"/></svg><span>Zwrotka 2</span></h3>
+          <p>Z tatą zbuduję bałwana,<br>
+            z mamą zagram w gry do rana.<br>
+            Z babcią zagram w zgadywanki,<br>
+            z dziadkiem zrobię wycinanki.</p>
+          <p>O-o-o!</p>
+        </div>
+        <div class="song-lyric-part is-chorus">
+          <h3 class="lyric-heading"><svg class="lyric-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg?v=2#karaoke"/></svg><span>Refren</span></h3>
+          <p>To mój list bez listy prezentów,<br>
+            tylko jedną prośbę mam:<br>
+            niech się dzisiaj nikt nie spieszy,<br>
+            niech nikt nie zostaje sam!</p>
+          <p>Niech nie dzwonią telefony,<br>
+            niech nikt nie pogania nas.<br>
+            MIKOŁAJU, POD CHOINKĄ<br>
+            ZOSTAW NAM PO PROSTU CZAS!</p>
+        </div>
+      </div>
+    </section>
   </main>
   <footer class="site-footer">
     <div class="wrap footer-inner">

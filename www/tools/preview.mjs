@@ -5,6 +5,8 @@ import path from 'node:path';
 import { onRequestGet, onRequestPost } from '../functions/api/contact.js';
 
 const root = fileURLToPath(new URL('../dist/', import.meta.url));
+const redirectRules = await readFile(path.join(root, '_redirects'), 'utf8');
+const redirects = new Map(redirectRules.trim().split('\n').filter(Boolean).map(rule => rule.split(' ')));
 const port = Number(process.argv[2] || 8765);
 if (!Number.isInteger(port) || port < 1024 || port > 65535) throw new Error('Invalid local preview port');
 const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
@@ -21,6 +23,12 @@ createServer(async (req, res) => {
       res.writeHead(response.status, Object.fromEntries(response.headers)); res.end(await response.text()); return;
     }
     const route = decodeURIComponent(url.pathname);
+    const redirect = redirects.get(route);
+    if (redirect) {
+      const target = new URL(redirect, url);
+      target.search = url.search;
+      res.writeHead(301, { Location: target.pathname + target.search + target.hash }).end(); return;
+    }
     const name = route === '/' ? '/index.html' : !path.extname(route) ? route + '.html' : route;
     const target = path.resolve(root, '.' + name);
     if (!target.startsWith(path.resolve(root) + path.sep)) { res.writeHead(403); res.end(); return; }

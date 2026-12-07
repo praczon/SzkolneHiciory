@@ -6,11 +6,12 @@
   <meta name="theme-color" content="#533A71">
   <meta name="description" content="Mikołaju, wskakuj w sanie! — Folkowa piosenka dla dzieci na mikołajki. Przeczytaj pełny tekst i zaśpiewaj z nagraniem karaoke.">
   <meta name="robots" content="noindex, follow">
-  <title>Mikołaju, wskakuj w sanie! — nagranie karaoke | Szkolne Hiciory</title>
+  <title>Mikołaju, wskakuj w sanie! — nagranie karaoke i tekst | Szkolne Hiciory</title>
   <link rel="icon" href="/assets/favicon.svg?v=iskra1" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/nunito-variable.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=15">
-  <script src="/song.js?v=1" defer></script>
+  <link rel="stylesheet" href="/styles.css?v=16">
+  <script src="/song.js?v=2" defer></script>
+  <script src="/lyrics.js?v=3" defer></script>
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pl_PL">
   <meta property="og:site_name" content="Szkolne Hiciory">
@@ -31,7 +32,7 @@
       <a class="brand" href="/" aria-label="Szkolne Hiciory — strona główna"><img src="/assets/logo.svg?v=iskra1" width="420" height="150" alt="Szkolne Hiciory"></a>
       <div class="header-actions">
         <a class="privacy-return" href="/#piosenki">Wszystkie piosenki</a>
-        <a class="header-cta header-support" href="https://buycoffee.to/szkolne-hiciory" target="_blank" rel="noopener noreferrer"><img class="support-cup" src="/assets/buycoffee-icon.png" width="18" height="18" alt="">Wesprzyj<span class="sr-only"> nas na BuyCoffee.to — nowa karta</span></a>
+        <a class="header-cta header-support" href="https://buycoffee.to/szkolne-hiciory" target="_blank" rel="noopener noreferrer"><img class="support-cup" src="/assets/buycoffee-icon.png" width="18" height="18" alt=""><span class="support-label">Wesprzyj nas</span><span class="sr-only"> na BuyCoffee.to — nowa karta</span></a>
       </div>
     </div>
   </header>
@@ -39,8 +40,6 @@
     <header class="song-hero">
       <p class="eyebrow">MIKOŁAJKI · FOLK · 2:18</p>
       <h1>Mikołaju, wskakuj w sanie!</h1>
-      <p class="song-summary">Folkowa piosenka dla dzieci na spotkanie z Mikołajem. Zaśpiewajcie ją w szkole, przedszkolu lub w domu, korzystając z napisów karaoke w filmie.</p>
-      <a class="song-detail-link song-lyrics-jump" id="tekst" href="/teksty/mikolaju-wskakuj-w-sanie"><svg class="action-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg?v=2#teksty"/></svg>Tekst piosenki</a>
     </header>
 
     <div class="song-watch" id="odtworz">
@@ -49,26 +48,96 @@
     <p class="song-video-note">Film odtwarza YouTube. <a href="/prywatnosc#youtube">Informacje o odtwarzaczu i prywatności</a>.</p>
     <div class="song-actions"><a class="button primary" href="https://www.youtube.com/watch?v=ySdRRowFhBw" target="_blank" rel="noopener noreferrer"><svg class="youtube-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg?v=2#youtube"/></svg>Otwórz film na YouTube<span class="sr-only"> — nowa karta</span></a></div>
 
-    <article class="song-article" aria-label="Pomysły na wspólne śpiewanie">
-      <section class="privacy-section" aria-labelledby="okazje-title">
-        <h2 id="okazje-title">Muzyczny pomysł na mikołajki</h2>
-        <p>Przygotowujecie spotkanie z Mikołajem w klasie lub grupie przedszkolnej? Możecie zaplanować wspólne wykonanie piosenki jako powitanie gościa albo osobny punkt muzycznego spotkania. Nagranie trwa 2 minuty i 18 sekund — uwzględnijcie ten czas przy układaniu przebiegu uroczystości.</p>
-        <p>Piosenka może też towarzyszyć domowym przygotowaniom do mikołajek. Wysłuchajcie jej razem, a następnie zaproponujcie własny sposób śpiewania: całą rodziną lub na zmianę. Dzieci mogą wymyślić gesty do tytułu, które później powtórzycie wspólnie.</p>
-      </section>
-      <section class="privacy-section" aria-labelledby="proba-title">
-        <h2 id="proba-title">Krótka próba przed spotkaniem</h2>
-        <ul>
-          <li>Odtwórzcie piosenkę i najpierw jej posłuchajcie. Zapytajcie dzieci, jaki ruch lub gest chciałyby dodać do wspólnego wykonania.</li>
-          <li>Przy kolejnym odtworzeniu spróbujcie śpiewać z napisami karaoke. W razie potrzeby zatrzymajcie nagranie i wróćcie do wybranego fragmentu.</li>
-          <li>Ustalcie, gdzie stanie grupa i skąd wszyscy będą widzieć osobę prowadzącą. Sprawdźcie głośność jeszcze przed spotkaniem.</li>
-          <li>Połączcie śpiew z wybranymi gestami dopiero wtedy, gdy grupa czuje się swobodnie z piosenką. Zróbcie jedną próbę całości.</li>
-        </ul>
-      </section>
-      <aside class="privacy-section song-related" aria-labelledby="dalej-title">
-        <h2 id="dalej-title">Jeszcze jedna świąteczna piosenka</h2>
-        <p>Na kolejne wspólne śpiewanie wybierzcie <a href="/piosenki/zostaw-nam-po-prostu-czas">„Zostaw nam po prostu czas”</a> — świąteczną piosenkę z napisami karaoke.</p>
-      </aside>
-    </article>
+    <nav class="song-tabs" aria-label="Informacje o piosence">
+      <a class="song-tab" id="tab-opis" href="#opis"><svg class="action-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg?v=2#wideo"/></svg>Opis</a>
+      <a class="song-tab" id="tab-tekst" href="#tekst"><svg class="action-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg?v=2#teksty"/></svg>Tekst</a>
+    </nav>
+    <section class="song-description-panel" id="opis" aria-labelledby="tab-opis">
+      <p class="song-summary">Folkowa piosenka dla dzieci na spotkanie z Mikołajem. Zaśpiewajcie ją w szkole, przedszkolu lub w domu, korzystając z napisów karaoke w filmie.</p>
+      <article class="song-article" aria-label="Pomysły na wspólne śpiewanie">
+        <section class="privacy-section" aria-labelledby="okazje-title">
+          <h2 id="okazje-title">Muzyczny pomysł na mikołajki</h2>
+          <p>Przygotowujecie spotkanie z Mikołajem w klasie lub grupie przedszkolnej? Możecie zaplanować wspólne wykonanie piosenki jako powitanie gościa albo osobny punkt muzycznego spotkania. Nagranie trwa 2 minuty i 18 sekund — uwzględnijcie ten czas przy układaniu przebiegu uroczystości.</p>
+          <p>Piosenka może też towarzyszyć domowym przygotowaniom do mikołajek. Wysłuchajcie jej razem, a następnie zaproponujcie własny sposób śpiewania: całą rodziną lub na zmianę. Dzieci mogą wymyślić gesty do tytułu, które później powtórzycie wspólnie.</p>
+        </section>
+        <section class="privacy-section" aria-labelledby="proba-title">
+          <h2 id="proba-title">Krótka próba przed spotkaniem</h2>
+          <ul>
+            <li>Odtwórzcie piosenkę i najpierw jej posłuchajcie. Zapytajcie dzieci, jaki ruch lub gest chciałyby dodać do wspólnego wykonania.</li>
+            <li>Przy kolejnym odtworzeniu spróbujcie śpiewać z napisami karaoke. W razie potrzeby zatrzymajcie nagranie i wróćcie do wybranego fragmentu.</li>
+            <li>Ustalcie, gdzie stanie grupa i skąd wszyscy będą widzieć osobę prowadzącą. Sprawdźcie głośność jeszcze przed spotkaniem.</li>
+            <li>Połączcie śpiew z wybranymi gestami dopiero wtedy, gdy grupa czuje się swobodnie z piosenką. Zróbcie jedną próbę całości.</li>
+          </ul>
+        </section>
+        <aside class="privacy-section song-related" aria-labelledby="dalej-title">
+          <h2 id="dalej-title">Jeszcze jedna świąteczna piosenka</h2>
+          <p>Na kolejne wspólne śpiewanie wybierzcie <a href="/piosenki/zostaw-nam-po-prostu-czas">„Zostaw nam po prostu czas”</a> — świąteczną piosenkę z napisami karaoke.</p>
+        </aside>
+      </article>
+    </section>
+    <section class="song-lyrics" id="tekst" aria-labelledby="tab-tekst">
+      <h2 class="lyric-heading"><svg class="lyric-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg?v=2#teksty"/></svg><span>Słowa piosenki</span></h2>
+      <div class="song-lyrics-body">
+        <div class="song-lyrics-tools">
+          <button type="button" class="button song-copy-button" data-copy-lyrics hidden>Kopiuj tekst</button>
+          <a class="button song-download" href="/assets/lyrics/mikolaju-wskakuj-w-sanie-tekst.pdf?v=3" download><svg class="action-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg?v=2#pobieranie"/></svg>Pobierz tekst PDF<span class="sr-only"> — 1 strona A4</span></a>
+        </div>
+        <p class="song-copy-status" role="status" data-copy-status></p>
+        <label class="song-copy-fallback" data-copy-fallback hidden>
+          Tekst do skopiowania
+          <textarea rows="6" readonly></textarea>
+        </label>
+        <div class="song-lyric-part">
+          <h3 class="lyric-heading"><svg class="lyric-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg?v=2#piosenki"/></svg><span>Wstęp</span></h3>
+          <p>RAZ! DWA!<br>
+            RAZ, DWA, TRZY, CZTERY!<br>
+            MIKOŁAJ I RENIFERY!</p>
+        </div>
+        <div class="song-lyric-part">
+          <h3 class="lyric-heading"><svg class="lyric-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg?v=2#piosenki"/></svg><span>Zwrotka 1</span></h3>
+          <p>Na podwórku biały puch,<br>
+            a na niebie wielki ruch!<br>
+            Rudolf daje czadu dziś,<br>
+            aż się budzi polarny miś!</p>
+          <p>Elfy pakują wielki wór,<br>
+            sanie już sięgają chmur!<br>
+            Mikołaj poprawia pas,<br>
+            na prezenty nadszedł czas!</p>
+        </div>
+        <div class="song-lyric-part is-chorus">
+          <h3 class="lyric-heading"><svg class="lyric-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg?v=2#karaoke"/></svg><span>Refren</span></h3>
+          <p>HO! HO! HO! MIKOŁAJU, WSKAKUJ W SANIE!<br>
+            HO! HO! HO! NIECH SIĘ ZACZNIE ŚWIĘTOWANIE!<br>
+            Pod choinką paczek stos,<br>
+            wszyscy śpiewajmy na głos!</p>
+          <p>HO! HO! HO!<br>
+            RAZ, DWA, TRZY!<br>
+            MIKOŁAJU, TAŃCZ I TY!</p>
+        </div>
+        <div class="song-lyric-part">
+          <h3 class="lyric-heading"><svg class="lyric-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg?v=2#piosenki"/></svg><span>Zwrotka 2</span></h3>
+          <p>Pod choinką paczek sto,<br>
+            kto je przyniósł? Wiadomo kto!<br>
+            Klocki, misie, książki, gry,<br>
+            dziś spełniają się nam sny!</p>
+          <p>Bombki skaczą, dzwonki grają,<br>
+            a dzieciaki czadu dają!<br>
+            Babcia kręci piruety,<br>
+            dziadek zgubił już skarpety!</p>
+        </div>
+        <div class="song-lyric-part is-chorus">
+          <h3 class="lyric-heading"><svg class="lyric-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg?v=2#karaoke"/></svg><span>Refren</span></h3>
+          <p>HO! HO! HO! MIKOŁAJU, WSKAKUJ W SANIE!<br>
+            HO! HO! HO! NIECH SIĘ ZACZNIE ŚWIĘTOWANIE!<br>
+            Pod choinką paczek stos,<br>
+            wszyscy śpiewajmy na głos!</p>
+          <p>HO! HO! HO!<br>
+            RAZ, DWA, TRZY!<br>
+            MIKOŁAJU, TAŃCZ I TY!</p>
+          <p>Hej!</p>
+        </div>
+      </div>
+    </section>
   </main>
   <footer class="site-footer">
     <div class="wrap footer-inner">

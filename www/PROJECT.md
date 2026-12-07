@@ -10,7 +10,7 @@ Muzyczna iskra: śliwka #533A71, brzoskwinia #FFB38A, szałwia #A8C6B0, białe t
 
 ## Nagrania i teksty
 
-Każda okładka prowadzi do odtwarzacza utworu pod adresem /piosenki/<slug>#odtworz. Osobna strona /teksty/<slug> zawiera rozwijane słowa, kopiowanie i PDF. Stare odnośniki /piosenki/<slug>#tekst przechodzą do strony z tekstem. Wszystkie przyciski YouTube korzystają ze wspólnej ikony z assets/icons.svg. Przyciski wsparcia mają filiżankę BuyCoffee.to.
+Każda piosenka ma jedną stronę pod /piosenki/<slug>. Okładka i „Posłuchaj” prowadzą do odtwarzacza, a „Tekst” otwiera zakładkę z kopiowaniem i PDF-em. Nagranie działa podczas przełączania zakładek „Opis” i „Tekst”. Stare adresy /teksty/<slug> przekierowują do /piosenki/<slug>#tekst. Na kartach „Posłuchaj” i „Tekst” mieszczą się w jednym rzędzie. Przyciski YouTube korzystają ze wspólnej ikony, a przyciski wsparcia mają filiżankę i brzoskwiniowe tło. Nagłówek używa „Wesprzyj nas”.
 
 ## Stan 4 grudnia 2026
 
@@ -42,6 +42,6 @@ Szkice w drafts i jednorazowy aktywator pozostały jako źródła, poza publikow
 
 ## Narzędzia
 
-Teksty PDF: assets/lyrics/ zawiera arkusze dla wszystkich trzech piosenek: zostaw-nam-po-prostu-czas, mikolaju-wskakuj-w-sanie i dla-kogo-swieci-ta-gwiazda. Każdy ma jedną stronę A4, logo, pełne powtórzenia i QR do podstrony z nagraniem. Przyciski pobierania są na stronach tekstów. Generator tools/build-lyrics-pdfs.py czyta .song-lyric-part z katalogu teksty/. Wymaga Python, reportlab i fonttools tylko przy regeneracji; normalny build publikuje zapisane PDF-y. Po zmianie tekstów zregenerować PDF-y i sprawdzić render/zgodność tekstu.
+Teksty PDF: assets/lyrics/ zawiera arkusze dla wszystkich trzech piosenek: zostaw-nam-po-prostu-czas, mikolaju-wskakuj-w-sanie i dla-kogo-swieci-ta-gwiazda. Każdy ma jedną stronę A4, logo, pełne powtórzenia i QR do podstrony z nagraniem. Przyciski pobierania są w zakładce „Tekst”. Generator tools/build-lyrics-pdfs.py czyta .song-lyric-part z katalogu piosenki/. Wymaga Python, reportlab i fonttools tylko przy regeneracji; normalny build publikuje zapisane PDF-y. Po zmianie tekstów zregenerować PDF-y i sprawdzić render/zgodność tekstu.
 
 README.md — uruchomienie; SEO_REVIEW.md — aktualny przegląd; DEPLOYMENT.md — konfiguracja i historia; verification.md — wcześniejsze dowody. npm test — 25 testów (SQLite i atrapy maili). npm run build — noindex preview; npm run build:production — produkcja. Build publikuje wyłącznie runtime, bez dokumentacji, sekretów i źródeł funkcji. Google przetwarza dane nowej właściwości.
