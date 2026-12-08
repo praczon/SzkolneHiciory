@@ -5,7 +5,7 @@ import path from 'node:path';
 import os from 'node:os';
 import { buildSite, projectRoot } from '../tools/build-site.mjs';
 
-const songSlugs = ['zostaw-nam-po-prostu-czas', 'mikolaju-wskakuj-w-sanie', 'dla-kogo-swieci-ta-gwiazda'];
+const songSlugs = ['zostaw-nam-po-prostu-czas', 'mikolaju-wskakuj-w-sanie', 'dla-kogo-swieci-ta-gwiazda', 'wspolny-stol'];
 
 async function fixture() {
   const root = await mkdtemp(path.join(os.tmpdir(), 'szkolne-seo-test-'));
@@ -47,19 +47,19 @@ test('preview build stays noindex, has static songs, and excludes source/secrets
       const song = await readFile(path.join(output, `piosenki/${slug}.html`), 'utf8');
       assert(song.includes('noindex, follow'));
       assert(!song.includes('rel="canonical"'));
-      assert(song.includes('<div class="song-watch" id="odtworz">'));
+      assert.match(song, /<(?:div class="song-watch"|section class="song-recordings") id="odtworz"/);
       assert(song.includes('<iframe'));
       assert.match(song, /<iframe[^>]*><\/iframe>[\s\S]*?<nav class="song-tabs"/);
       assert(song.includes('id="tab-opis" href="#opis"'));
       assert(song.includes('id="tab-tekst" href="#tekst"'));
-      assert(song.includes('<script src="/song.js?v=2" defer>'));
+      assert.match(song, /<script src="\/song\.js\?v=\d+" defer><\/script>/);
       assert(song.includes('<script src="/lyrics.js?v=3" defer>'));
       assert.equal(song.match(/class="support-cup"/g)?.length, 2);
 
       const lyrics = song.match(/<section class="song-lyrics" id="tekst" aria-labelledby="tab-tekst">[\s\S]*?<\/section>/)?.[0];
       assert(lyrics);
       assert(lyrics.includes('data-copy-lyrics'));
-      assert(lyrics.includes(`href="/assets/lyrics/${slug}-tekst.pdf?v=3" download`));
+      assert.match(lyrics, new RegExp(`href="/assets/lyrics/${slug}-tekst\\.pdf(?:\\?v=\\d+)?" download`));
       assert.doesNotMatch(lyrics, /<h[123](?! class="lyric-heading"><svg )/);
       assert(redirects.includes(`/teksty/${slug} /piosenki/${slug}#tekst 301\n`));
       assert(redirects.includes(`/teksty/${slug}.html /piosenki/${slug}#tekst 301\n`));

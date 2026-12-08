@@ -3,8 +3,15 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 export const projectRoot = fileURLToPath(new URL('../', import.meta.url));
-const contentPages = ['kontakt.html', 'prywatnosc.html', 'piosenki/zostaw-nam-po-prostu-czas.html', 'piosenki/mikolaju-wskakuj-w-sanie.html', 'piosenki/dla-kogo-swieci-ta-gwiazda.html'];
+const contentPages = ['kontakt.html', 'prywatnosc.html', 'piosenki/zostaw-nam-po-prostu-czas.html', 'piosenki/mikolaju-wskakuj-w-sanie.html', 'piosenki/dla-kogo-swieci-ta-gwiazda.html', 'piosenki/wspolny-stol.html'];
 const escape = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const wspolnyStolDraftAssets = new Set([
+  'wspolny-stol-tekst.pdf',
+  'wspolny-stol-480.jpg',
+  'wspolny-stol-768.jpg',
+  'wspolny-stol-1280.jpg',
+  'wspolny-stol-wokal-dzieciecy-1280.jpg',
+]);
 
 export async function buildSite({ root = projectRoot, output = path.join(root, 'dist'), siteUrl = '' } = {}) {
   const resolvedRoot = path.resolve(root);
@@ -21,8 +28,12 @@ export async function buildSite({ root = projectRoot, output = path.join(root, '
   await rm(resolvedOutput, { recursive: true, force: true });
   await mkdir(output, { recursive: true });
   // Only runtime files are deployed: no design archives, docs, tests or secrets.
+  const wspolnyStolActive = contentPages.includes('piosenki/wspolny-stol.html');
   for (const name of ['styles.css', 'app.js', 'song.js', 'contact.js', 'lyrics.js', '_headers', 'assets', '404.html']) {
-    await cp(path.join(root, name), path.join(output, name), { recursive: true });
+    await cp(path.join(root, name), path.join(output, name), {
+      recursive: true,
+      filter: source => wspolnyStolActive || !wspolnyStolDraftAssets.has(path.basename(source)),
+    });
   }
   let html = await readFile(path.join(root, 'index.html'), 'utf8');
   html = html.replace(/<meta name="robots" content="[^"]*">/, `<meta name="robots" content="${base ? 'index, follow' : 'noindex, follow'}">`);

@@ -25,3 +25,8 @@
   Content-Disposition: attachment; filename="dla-kogo-swieci-ta-gwiazda-tekst.pdf"
   Link: <https://szkolnehiciory.pl/piosenki/dla-kogo-swieci-ta-gwiazda>; rel="canonical"
   Cache-Control: public, max-age=0, must-revalidate
+
+/assets/lyrics/wspolny-stol-tekst.pdf
+  Content-Disposition: attachment; filename="wspolny-stol-tekst.pdf"
+  Link: <https://szkolnehiciory.pl/piosenki/wspolny-stol>; rel="canonical"
+  Cache-Control: public, max-age=0, must-revalidate

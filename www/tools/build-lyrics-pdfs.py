@@ -35,6 +35,7 @@ SONGS = [
     ("zostaw-nam-po-prostu-czas", "Zostaw nam po prostu czas", 14.3, 20.2),
     ("mikolaju-wskakuj-w-sanie", "Mikołaju, wskakuj w sanie!", 13, 18.2),
     ("dla-kogo-swieci-ta-gwiazda", "Dla kogo świeci ta gwiazda?", 12.5, 17.5, 3),
+    ("wspolny-stol", "Wspólny stół", 10.6, 13.3, 3),
 ]
 
 

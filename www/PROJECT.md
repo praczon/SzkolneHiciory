@@ -40,8 +40,12 @@ Potwierdzono na domenie HTTP 200, canonical, index/follow, rzeczywistą datę Vi
 
 Szkice w drafts i jednorazowy aktywator pozostały jako źródła, poza publikowanym buildem. Podstrona jest już aktywowana z prawdziwym ID i datą; nie powtarzać przygotowania premiery. Regeneracja PDF: python tools/build-lyrics-pdfs.py --song dla-kogo-swieci-ta-gwiazda. Publikacja postów w social mediach pozostaje osobnym etapem promocji.
 
+## Wspólny stół — 8 grudnia 2026
+
+Jedna podstrona /piosenki/wspolny-stol zawiera dwa nagrania z karaoke. Wersja rapowa 7ihpzm9Gkpo ma datę przesłania 2026-12-08T09:12:33-08:00 na YouTube. Nagranie z wokalem dziecięcym g4B6O2_qK6o ma datę 2026-12-08T09:18:59-08:00. Karta przedstawia wersję rapową i prowadzi do tego wykonania. Oba nagrania korzystają ze wspólnej zakładki „Tekst” z 46 wersami, kopiowaniem i arkuszem PDF na jednej stronie A4. Podstronę aktywuje tools/activate-wspolny-stol.mjs z danymi obu filmów.
+
 ## Narzędzia
 
-Teksty PDF: assets/lyrics/ zawiera arkusze dla wszystkich trzech piosenek: zostaw-nam-po-prostu-czas, mikolaju-wskakuj-w-sanie i dla-kogo-swieci-ta-gwiazda. Każdy ma jedną stronę A4, logo, pełne powtórzenia i QR do podstrony z nagraniem. Przyciski pobierania są w zakładce „Tekst”. Generator tools/build-lyrics-pdfs.py czyta .song-lyric-part z katalogu piosenki/. Wymaga Python, reportlab i fonttools tylko przy regeneracji; normalny build publikuje zapisane PDF-y. Po zmianie tekstów zregenerować PDF-y i sprawdzić render/zgodność tekstu.
+Katalog assets/lyrics/ zawiera arkusze dla wszystkich piosenek. Każdy ma jedną stronę A4, logo, pełne powtórzenia i QR do podstrony z nagraniem. Przyciski pobierania są w zakładce „Tekst”. Generator tools/build-lyrics-pdfs.py czyta .song-lyric-part z katalogu piosenki/. Wymaga Python, reportlab i fonttools tylko przy regeneracji; normalny build publikuje zapisane PDF-y. Po zmianie tekstów zregenerować PDF-y i sprawdzić render/zgodność tekstu.
 
-README.md — uruchomienie; SEO_REVIEW.md — aktualny przegląd; DEPLOYMENT.md — konfiguracja i historia; verification.md — wcześniejsze dowody. npm test — 25 testów (SQLite i atrapy maili). npm run build — noindex preview; npm run build:production — produkcja. Build publikuje wyłącznie runtime, bez dokumentacji, sekretów i źródeł funkcji. Google przetwarza dane nowej właściwości.
+README.md — uruchomienie; SEO_REVIEW.md — aktualny przegląd; DEPLOYMENT.md — konfiguracja i historia; verification.md — wcześniejsze dowody. npm test — testy buildu, aktywacji utworów i formularza. npm run build — noindex preview; npm run build:production — produkcja. Build publikuje wyłącznie runtime, bez dokumentacji, sekretów i źródeł funkcji. Google przetwarza dane nowej właściwości.

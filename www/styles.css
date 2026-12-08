@@ -351,8 +351,67 @@
   flex: none;
 }
 
-.song-watch, #nagranie {
+.song-watch, #nagranie, .song-recordings {
   scroll-margin-top: 100px;
+}
+
+.song-hero-subtitle {
+  display: block;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: clamp(18px, 2.5vw, 25px);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.song-recordings {
+  margin-block: 26px 34px;
+}
+
+.song-recording-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.song-recording-choice {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 9px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--plum);
+  border-radius: 8px;
+  color: var(--plum);
+  font-weight: 800;
+}
+
+.song-recording-choice:hover {
+  background: #f2ecef;
+}
+
+.song-recording-choice[aria-current] {
+  background: var(--plum);
+  color: #fff;
+}
+
+.song-recording-choice time {
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.song-recordings .song-watch {
+  margin-top: 12px;
+}
+
+.song-recordings .song-watch img {
+  width: 100%;
+}
+
+.song-recordings .song-actions {
+  margin-block: 14px 0;
 }
 
 #opis, #tekst {
