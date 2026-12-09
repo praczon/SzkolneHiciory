@@ -118,3 +118,11 @@ Weryfikacja: 21 testów poprawnych, produkcyjny build, dokładna zgodność teks
 Kod e70a8a0, Cloudflare Pages https://bdbc0c86.szkolne-hiciory.pages.dev/. Dodano /piosenki/dla-kogo-swieci-ta-gwiazda, kartę na głównej, PDF A4 i trzy lokalne miniatury. Wdrożenie zawiera też równoległą zmianę kontaktu i przycisku BuyCoffee.to z a32c8a2.
 
 YouTube cdr2WnxWaKg: oficjalny uploadDate/publishDate 2026-12-06T15:12:11-08:00 (7 grudnia 00:12:11 Europe/Warsaw), publiczny i playableInEmbed=true. Film odtwarza się w osadzeniu na domenie. Karta głównej otwiera właściwy modal; zamknięcie usuwa iframe. Na produkcji HTTP200, canonical, index/follow, VideoObject z rzeczywistą datą, PDF application/pdf attachment i zgodny SHA256. Mapa6URL, kontakt200 i API available=true. 25 testów i produkcyjny build poprawne. Nie publikowano postów w SM.
+
+## Podgląd linku Facebooka — 9 grudnia 2026
+
+Kod 6fe1d05 wdrożony jako https://19a45c8c.szkolne-hiciory.pages.dev/. Główna używa assets/social-preview-20261209.png w og:image i twitter:image. Nowa grafika 1200 × 630 na białym tle zachowuje obecne logo i Nunito oraz hasło „Piosenki na szkolne chwile.”, bez wewnętrznej nazwy „Muzyczna iskra”. Źródło SVG zapisano w design/muzyczna-iskra-v1/social/og-20261209.svg. Stary adres obrazu pozostaje dostępny dla wcześniejszych udostępnień.
+
+Weryfikacja: 27 testów i build produkcyjny poprawne. Na https://szkolnehiciory.pl/ HTTP 200, zgodne og:image i twitter:image. Żądanie z User-Agent facebookexternalhit także otrzymuje HTTP 200 i nowy adres; nie jest to potwierdzenie odświeżenia pamięci Meta. Nowy PNG: image/png, 1200 × 630, SHA-256 cf054f33f2044b1c4d412db9f596886ba5de8b7f97c327b83ece30d255efcff0 zgodny ze źródłem. Stary PNG nadal HTTP 200 i niezmieniony. Eksport sprawdzono wizualnie.
+
+Użytkownik opublikował już post powitalny na https://www.facebook.com/szkolnehiciory/. Nie tworzono duplikatu. Sharing Debugger → Scrape Again odświeża dane dla nowych udostępnień; istniejący post może wymagać „Refresh share attachment” w menu posta, jeśli opcja jest dostępna. Źródła Meta: https://developers.facebook.com/documentation/sharing/webmasters/faq i https://developers.facebook.com/documentation/sharing/webmasters/images. Nie potwierdzono aktualizacji konkretnego opublikowanego posta.
