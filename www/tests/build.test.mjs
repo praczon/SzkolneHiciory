@@ -84,7 +84,15 @@ test('real HTTPS origin produces coherent canonical, OG, schema and sitemap; pre
     let html = await readFile(path.join(output, 'index.html'), 'utf8');
     assert(html.includes('content="index, follow"'));
     assert(html.includes('rel="canonical" href="https://school.test/"'));
-    assert(html.includes('content="https://school.test/assets/social-preview.png"'));
+    const previewUrl = 'https://school.test/assets/social-preview-20261209.png';
+    assert(html.includes(`<meta property="og:image" content="${previewUrl}">`));
+    assert(html.includes(`<meta name="twitter:image" content="${previewUrl}">`));
+    const previewImage = await readFile(path.join(output, 'assets/social-preview-20261209.png'));
+    assert.equal(previewImage.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
+    assert.equal(previewImage.readUInt32BE(16), 1200);
+    assert.equal(previewImage.readUInt32BE(20), 630);
+    // Older shares may still use the original URL cached by Facebook.
+    assert((await readFile(path.join(output, 'assets/social-preview.png'))).length > 0);
     assert(html.includes('"logo":"https://school.test/assets/logo.svg"'));
     assert((await readFile(path.join(output, 'sitemap.xml'), 'utf8')).includes('<loc>https://school.test/</loc>'));
     const privacy = await readFile(path.join(output, 'prywatnosc.html'), 'utf8');

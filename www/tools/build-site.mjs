@@ -39,7 +39,7 @@ export async function buildSite({ root = projectRoot, output = path.join(root, '
   html = html.replace(/<meta name="robots" content="[^"]*">/, `<meta name="robots" content="${base ? 'index, follow' : 'noindex, follow'}">`);
   if (base) {
     const url = base.href;
-    const image = new URL('assets/social-preview.png', base).href;
+    const image = new URL('assets/social-preview-20261209.png', base).href;
     const metadata = `<link rel="canonical" href="${escape(url)}">\n` +
       `<meta property="og:url" content="${escape(url)}">\n` +
       `<meta property="og:image" content="${escape(image)}">\n` +

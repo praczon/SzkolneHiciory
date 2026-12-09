@@ -44,6 +44,10 @@ Szkice w drafts i jednorazowy aktywator pozostały jako źródła, poza publikow
 
 Jedna podstrona /piosenki/wspolny-stol zawiera dwa nagrania z karaoke. Wersja rapowa 7ihpzm9Gkpo ma datę przesłania 2026-12-08T09:12:33-08:00 na YouTube. Nagranie z wokalem dziecięcym g4B6O2_qK6o ma datę 2026-12-08T09:18:59-08:00. Karta przedstawia wersję rapową i prowadzi do tego wykonania. Oba nagrania korzystają ze wspólnej zakładki „Tekst” z 46 wersami, kopiowaniem i arkuszem PDF na jednej stronie A4. Podstronę aktywuje tools/activate-wspolny-stol.mjs z danymi obu filmów.
 
+## Podgląd linku — 9 grudnia 2026
+
+Główna używa assets/social-preview-20261209.png (1200 × 630) w og:image i twitter:image. Nowa kompozycja na białym tle korzysta z istniejącego logo i Nunito oraz hasła „Piosenki na szkolne chwile.”. Źródło wektorowe: design/muzyczna-iskra-v1/social/og-20261209.svg. Stary assets/social-preview.png pozostaje dostępny dla wcześniej zapisanych udostępnień. Zmiana URL obrazu pomaga pobrać świeży podgląd; już opublikowany post na Facebooku może wymagać odświeżenia załącznika w menu posta, oprócz ponownego pobrania w Sharing Debugger.
+
 ## Narzędzia
 
 Katalog assets/lyrics/ zawiera arkusze dla wszystkich piosenek. Każdy ma jedną stronę A4, logo, pełne powtórzenia i QR do podstrony z nagraniem. Przyciski pobierania są w zakładce „Tekst”. Generator tools/build-lyrics-pdfs.py czyta .song-lyric-part z katalogu piosenki/. Wymaga Python, reportlab i fonttools tylko przy regeneracji; normalny build publikuje zapisane PDF-y. Po zmianie tekstów zregenerować PDF-y i sprawdzić render/zgodność tekstu.
